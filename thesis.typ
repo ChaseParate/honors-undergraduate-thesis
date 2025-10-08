@@ -73,3 +73,13 @@ Approved:
 #pagebreak(weak: true)
 
 Start writing thesis here!
+
+#pagebreak(weak: true)
+
+#align(center + horizon)[
+  Name of Candidate: #author_name
+
+  \
+
+  Date of Submission: #submission_date.display("[month repr:long] [day padding:none], [year]")
+]
