@@ -29,6 +29,8 @@ The developers on the project were:
 
 Development started in the latter half of the Spring 2025 semester (around April 2025), was paused over the summer (from around May 2025 to late August 2025), and was resumed at the beginning of the Fall 2025 semester (late August 2025).
 We used FastAPI and SQLite for our backend server and database respectively, and Expo (React Native) for our mobile and web frontend.
+We hosted the backend server remotely on an AWS EC2 instance.
+// TODO: Include if we put the app on the Google Play Store or Apple App Store.
 
 We attempted to use Agile methodologies and Scrum practices to develop our project, mirroring how much of the modern software development industry operates.
 Agile is an approach to developing software that focuses on adapting to changes and teams self-organizing based on what works best for them @agile_alliance_what_is_agile.
