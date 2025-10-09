@@ -4,7 +4,7 @@
 #show heading: it => [
   #set align(center)
   #set text(12pt, weight: "regular")
-  #block(upper(it.body))
+  #block(upper(it.body), inset: (y: 12pt))
 ]
 
 // Set starting page numbering.
@@ -92,15 +92,31 @@ Approved:
 #set par(leading: 1em)
 
 = Abstract
-
 #lorem(100)
 
 #pagebreak(weak: true)
 
-= Table of Contents
+#heading(outlined: false)[Table of Contents]
 
-// #outline()
-#lorem(100)
+#context {
+  let table_of_contents_page_number = counter(page).get().first()
+
+  query(heading.where(outlined: true))
+    .map(heading => {
+      let heading_page_number = heading.location().page()
+
+      par(link(heading.location())[
+        #upper(heading.body)
+        #h(1fr)
+        #if heading_page_number < table_of_contents_page_number {
+          numbering("i", heading_page_number)
+        } else {
+          numbering("1", heading_page_number - table_of_contents_page_number)
+        }
+      ])
+    })
+    .join([])
+}
 
 #pagebreak(weak: true)
 
@@ -117,6 +133,15 @@ Approved:
 
 = Introduction
 #lorem(500)
+
+#{
+  let dummy_section_count = 5
+
+  for dummy_section_number in range(1, dummy_section_count + 1) [
+    = Section #dummy_section_number
+    #lorem((dummy_section_count - dummy_section_number + 1) * 200)
+  ]
+}
 
 #pagebreak(weak: true)
 
