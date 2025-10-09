@@ -1,3 +1,5 @@
+#import "config.typ": author_name, cover_page_approvers, submission_date, thesis_title
+
 #set page(paper: "us-letter", margin: (left: 1.5in, right: 1in, top: 1in, bottom: 1in))
 #set text(font: "Times New Roman", size: 12pt)
 
@@ -15,10 +17,6 @@
     }
   },
 )
-
-#let thesis_title = "TradeTracker" // TODO: Update this.
-#let author_name = "Chase Harkcom"
-#let submission_date = datetime(year: 2025, month: 12, day: 5)
 
 #align(center)[
   #upper(thesis_title)
@@ -49,20 +47,6 @@
 \
 \
 
-#let cover_page_approvers = (
-  (name: "John Davison de St. Germain", role: "Faculty Thesis Mentor"),
-  (name: "[Your Department Chair Name]", role: "Chair, Department of [XXXX]"), // TODO: Update this.
-  (name: "Pratik Soni", role: "Departmental Honors Liaison"),
-  (name: "Monisha Pasupathi, PhD", role: "Dean, Honors College"),
-)
-
-#let cover_page_approver_signature(name, role) = [
-  #line(length: 100%)
-  #name
-  \
-  #role
-]
-
 Approved:
 
 \
@@ -72,7 +56,12 @@ Approved:
   columns: 2,
   row-gutter: 48pt,
   column-gutter: 48pt,
-  ..cover_page_approvers.map(approver => cover_page_approver_signature(approver.name, approver.role))
+  ..cover_page_approvers.map(approver => [
+    #line(length: 100%)
+    #approver.name
+    \
+    #approver.role
+  ])
 )
 
 \
