@@ -120,17 +120,7 @@ Approved:
   footer: none,
 )
 
-= Introduction
-#lorem(500)
-
-#{
-  let dummy_section_count = 5
-
-  for dummy_section_number in range(1, dummy_section_count + 1) [
-    = Section #dummy_section_number
-    #lorem((dummy_section_count - dummy_section_number + 1) * 200)
-  ]
-}
+#include "content/content.typ"
 
 #pagebreak(weak: true)
 
