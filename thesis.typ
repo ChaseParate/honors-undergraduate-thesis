@@ -94,7 +94,7 @@ Approved:
     .map(heading => {
       let heading_page_number = heading.location().page()
 
-      par(link(heading.location())[
+      par(first-line-indent: 0em, link(heading.location())[
         #upper(heading.body)
         #h(1fr)
         #if heading_page_number < table_of_contents_page_number {
