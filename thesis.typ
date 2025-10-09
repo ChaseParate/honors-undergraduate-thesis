@@ -1,6 +1,12 @@
 #set page(paper: "us-letter", margin: (left: 1.5in, right: 1in, top: 1in, bottom: 1in))
 #set text(font: "Times New Roman", size: 12pt)
 
+#show heading: it => [
+  #set align(center)
+  #set text(12pt, weight: "regular")
+  #block(upper(it.body))
+]
+
 #let thesis_title = "TradeTracker" // TODO: Update this.
 #let author_name = "Chase Harkcom"
 #let submission_date = datetime(year: 2025, month: 12, day: 5)
@@ -72,7 +78,20 @@ Approved:
 
 #pagebreak(weak: true)
 
-Start writing thesis here!
+// Set Double Spacing
+#set text(top-edge: 0.7em, bottom-edge: -0.3em)
+#set par(leading: 1em)
+
+= Abstract
+
+#lorem(100)
+
+#pagebreak(weak: true)
+
+= Table of Contents
+
+// #outline()
+#lorem(100)
 
 #pagebreak(weak: true)
 
