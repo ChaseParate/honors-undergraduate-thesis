@@ -78,10 +78,10 @@ Approved:
 
 // Set Double Spacing
 #set text(top-edge: 0.7em, bottom-edge: -0.3em)
-#set par(leading: 1em)
+#set par(leading: 1em, first-line-indent: (amount: 0.5in, all: true))
 
 = Abstract
-#lorem(100)
+#include "content/abstract.typ"
 
 #pagebreak(weak: true)
 
