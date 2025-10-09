@@ -7,6 +7,15 @@
   #block(upper(it.body))
 ]
 
+// Set starting page numbering.
+#set page(
+  footer: context {
+    if counter(page).get().first() > 1 {
+      align(center)[#counter(page).display("i")]
+    }
+  },
+)
+
 #let thesis_title = "TradeTracker" // TODO: Update this.
 #let author_name = "Chase Harkcom"
 #let submission_date = datetime(year: 2025, month: 12, day: 5)
@@ -92,6 +101,22 @@ Approved:
 
 // #outline()
 #lorem(100)
+
+#pagebreak(weak: true)
+
+// Set content page numbering.
+#counter(page).update(1)
+#set page(
+  header: context {
+    if counter(page).get().first() < counter(page).final().first() {
+      align(right)[#counter(page).display("1")]
+    }
+  },
+  footer: none,
+)
+
+= Introduction
+#lorem(500)
 
 #pagebreak(weak: true)
 
