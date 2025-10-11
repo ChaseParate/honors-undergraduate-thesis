@@ -24,12 +24,13 @@ By addressing these difficulties, we hope _TradeTracker_ gives TCG collectors an
 
 We attempted to use Agile methodologies and Scrum practices to develop our project, mirroring how much of the modern software development industry operates.
 Agile is an approach to developing software that focuses on adapting to changes and teams self-organizing based on what works best for them @agile_alliance_what_is_agile.
-Scrum is a product development framework that is often used alongside Agile, which includes organizing tasks into lists called "backlogs" and fixed intervals called "sprints" @agile_alliance_what_is_scrum.
+Scrum is a product development framework that is often used alongside Agile, which includes organizing tasks into lists called "backlogs" and fixed intervals called "sprints" @agile_alliance_glossary_scrum.
 At the end of each sprint, the team is to meet to review the results of the sprint and perform a retrospective, reflecting on how things went during the sprint.
 Moreover, Scrum describes a few roles, such as the "Scrum Master" and "Product Owner" to facilitate the completion of tasks through the backlogs and sprints.
 For our project, we applied these two practices by organizing our work into two-week sprints, performing stand-up meetings twice a week, estimating issues at the beginning of every sprint, and performing a sprint retrospective at the end of each sprint.
 We didn't perform all of the different techniques suggested by the Scrum framework---part of working in an Agile format is to do whatever works best for the team, so we stuck with what was most comfortable for us, while factoring in our shared feedback from sprint retrospectives.
-Thus, we did not allocate specific "scrum master" or "product owner" roles; we treated each other as equal software developers, with me often taking initiative for maintaining our issue board and leading meetings.
+Thus, we did not intentionally allocate specific "Scrum Master" or "Product Owner" roles; we don't have a formal project manager or anything like that---we just treated each other as equal software developers.
+However, as the team member writing a thesis how we used agile practices, I always led meetings and made sure that our issue board was up to date, so I suppose I was acting as an implicit defacto "Scrum Master".
 
 // Should I put anything else here?
 
@@ -84,7 +85,7 @@ Another bonus of using FastAPI is that it automatically generates an OpenAPI spe
 We used a few other libraries in our backend server, including _pytest_ #footnote_link("https://docs.pytest.org/en/stable/") for comprehensive unit testing, _SQLModel_ #footnote_link("https://sqlmodel.tiangolo.com/") for database-code interaction, and _Alembic_ #footnote_link("https://alembic.sqlalchemy.org/en/latest/") to ease database migrations.
 We implemented user authentication and authorization using JSON web tokens, leveraging _bcrypt_ #footnote_link("https://pypi.org/project/bcrypt/") and _python-jose_ #footnote_link("https://python-jose.readthedocs.io/en/latest/"), alongside the Google Credentials API for Google account integration.
 Finally, we used a few external APIs to populate our databases with card data:
-// TODO: Mention more about testing and how I 
+// TODO: Mention more about testing and documentation
 
 #list(..(
   ("Pokémon TCG Developers", "https://pokemontcg.io/", "Pokémon TCG"),
@@ -135,12 +136,35 @@ However, as of writing, we have prioritized other features.
 #pagebreak(weak: true)
 
 = Usage of Agile and Scrum
-#lorem(100)
+Throughout the development of _TradeTracker_, we followed an Agile methodology guided by Scrum principles.
+This approach allowed our team to remain flexible and adaptive as our project evolved, particularly when balancing our external academic and personal responsibilities alongside our varying skill sets.
+Agile provided us with a structure that encouraged asynchronous, continuous improvement and collaboration while emphasizing working software over rigid planning, while Scrum gave us a template for determining what should be discussed in each of our meetings.
 
-#pagebreak(weak: true)
+My team met on Monday and Wednesday mornings remotely over Discord for about an hour.
+At the beginning of each meeting, we would start with a short stand-up section, where each member of the team would briefly discuss what they worked on since the last meeting, what they were planning on working on until the next meeting, and any blockers they've encountered since the previous meeting.
+These meetings helped everyone on the team stay up to date on the state of the project and other team members, ensuring consistent communication despite our different schedules and workloads.
 
-= User Studies and Feedback
-#lorem(100)
+We organized our development process into two-week sprints.
+At our first meeting of a new sprint, we would perform issue estimation.
+Throughout the sprint we all created new issues as needed that would be further triaged at the aforementioned meeting.
+Near the end of each sprint (i.e., the second Wednesday of the sprint), we performed a sprint retrospective, where we spent time discussing what went well, what went poorly, how we could improve as a team, and some general shoutouts to praise any exceptional work.
+The sprint retrospective was a late addition to our sprint process since we have been working quite well as a team, so we have only performed a few as of writing.
+
+We began each sprint with an estimation of our currently open issues using story points.
+Story points @agile_alliance_glossary_points are a metric for estimating how difficult a task is or how long it will take.
+These meetings consisted of taking the issues in our backlog, triaging the issue (i.e., determining if the problem/feature described in the issue was already resolved or splitting the issue into multiple parts if necessary), and assigning it to the current sprint if applicable.
+Moreover, we would hold vote on the issue to determine its "weight" (GitLab's representation of story points).
+We performed this vote by me counting down in voice chat, and everybody sending a number using Discord's text chat feature once the countdown finished.
+
+// Talk about code reviews
+
+// Talk about user feedback
+
+In summary, this adapted Agile/Scrum structure worked well for our team.
+It provided a consistent rhythm for development while remaining flexible enough to accommodate external constraints, such as academic deadlines and the summer development pause.
+The iterative cycle of planning, development, and reflection kept the project organized, motivated us to deliver tangible progress every sprint, and allowed us to look back on our recent progress and adapt our development processes to be more efficient and manageable.
+However, we also encountered challenges, particularly around accurately coordinating schedules and maintaining our typical development cadence during busier academic weeks.
+Despite these hurdles, Agile and Scrum proved to be valuable frameworks for maintaining momentum and focus throughout the project.
 
 #pagebreak(weak: true)
 
