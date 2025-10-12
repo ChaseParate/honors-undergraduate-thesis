@@ -48,8 +48,6 @@ Tentative Outline:
  - Summary of paper/conclusion?
 */
 
-// You should insert a image/figure of the issue board at some point.
-
 = Background and Technical Requirements
 As mentioned previously, _TradeTracker_ is an application that aims to aid TCG players and collectors.
 Specifically, we identified the following user groups that would be inclined to use our app:
@@ -69,6 +67,7 @@ Also, our app is currently supporting the three most popular trading card games 
 
 _TradeTracker_ was built by four developers in about 6 months of active development time, with each developer spending approximately 10 hours per week on the product.
 Development started in the latter half of the Spring 2025 semester (around April 2025), was paused over the summer (from around May 2025 to late August 2025), and was resumed at the beginning of the Fall 2025 semester (late August 2025).
+We used GitLab for hosting our code repository, issue board, and wiki.
 The developers on the project were:
 
 - Chase Harkcom (me), primary backend developer and DevOps engineer.
@@ -140,11 +139,21 @@ Throughout the development of _TradeTracker_, we followed an Agile methodology g
 This approach allowed our team to remain flexible and adaptive as our project evolved, particularly when balancing our external academic and personal responsibilities alongside our varying skill sets.
 Agile provided us with a structure that encouraged asynchronous, continuous improvement and collaboration while emphasizing working software over rigid planning, while Scrum gave us a template for determining what should be discussed in each of our meetings.
 
+To start, my team leveraged GitLab's issue board feature to keep track of the work we had done and each sprint's progress (i.e., the "stories").
+Each of us had a pretty distinct role in the project, so determining who would take which issues/stories was pretty straightforward; I (and sometimes Thomas) would be assigned any backend issues, Thomas would be assigned to any computer vision/card scanning issues, and Jie and Andy would share frontend stories.
+// TODO: Talk more about this.
+
+#figure(
+  image("../assets/issue_board.png"),
+  caption: [Issue Board],
+)
+
 My team met on Monday and Wednesday mornings remotely over Discord for about an hour.
 At the beginning of each meeting, we would start with a short stand-up section, where each member of the team would briefly discuss what they worked on since the last meeting, what they were planning on working on until the next meeting, and any blockers they've encountered since the previous meeting.
 These meetings helped everyone on the team stay up to date on the state of the project and other team members, ensuring consistent communication despite our different schedules and workloads.
 
 We organized our development process into two-week sprints.
+The capstone course is separated into 3 sets of four weeks (for the Alpha, Beta, and Final Release phases), so we had two sprints per phase.
 At our first meeting of a new sprint, we would perform issue estimation.
 Throughout the sprint we all created new issues as needed that would be further triaged at the aforementioned meeting.
 Near the end of each sprint (i.e., the second Wednesday of the sprint), we performed a sprint retrospective, where we spent time discussing what went well, what went poorly, how we could improve as a team, and some general shoutouts to praise any exceptional work.
@@ -155,6 +164,7 @@ Story points @agile_alliance_glossary_points are a metric for estimating how dif
 These meetings consisted of taking the issues in our backlog, triaging the issue (i.e., determining if the problem/feature described in the issue was already resolved or splitting the issue into multiple parts if necessary), and assigning it to the current sprint if applicable.
 Moreover, we would hold vote on the issue to determine its "weight" (GitLab's representation of story points).
 We performed this vote by me counting down in voice chat, and everybody sending a number using Discord's text chat feature once the countdown finished.
+If we all unanimously voted, we would assign the story points to the story, and 
 
 // Talk about code reviews
 
