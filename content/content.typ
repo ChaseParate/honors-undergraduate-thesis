@@ -70,27 +70,33 @@ Django is more attuned for being a full-stack web framework, while we only cared
 Another bonus of using FastAPI is that it automatically generates an OpenAPI specification for API routes, meaning we could easily generate Swagger API documentation and automate route/type synchronization between the frontend and backend.
 
 We used a few other libraries in our backend server, including _pytest_ #footnote_link("https://docs.pytest.org/en/stable/") for comprehensive unit testing, _SQLModel_ #footnote_link("https://sqlmodel.tiangolo.com/") for database-code interaction, and _Alembic_ #footnote_link("https://alembic.sqlalchemy.org/en/latest/") to ease database migrations.
+As of writing, we have 44 endpoints and 108 unit tests for those endpoints, testing all possible errors that can be thrown (e.g., not authenticated, unauthorized resource access, etc).
 We implemented user authentication and authorization using JSON web tokens, leveraging _bcrypt_ #footnote_link("https://pypi.org/project/bcrypt/") and _python-jose_ #footnote_link("https://python-jose.readthedocs.io/en/latest/"), alongside the Google Credentials API for Google account integration.
 Finally, we used a few external APIs to populate our databases with card data:
 
-// TODO: Mention more about testing and documentation, including how many unit tests and endpoints you made/had
-
 #list(..(
-  ("Pokémon TCG Developers", "https://pokemontcg.io/", "Pokémon TCG"),
-  ("YGOPRODeck", "https://ygoprodeck.com/api-guide/", "Yu-Gi-Oh!"),
-  ("MTG Developers", "https://docs.magicthegathering.io/", "Magic: The Gathering"),
+  ("Pokémon TCG Developers", "https://pokemontcg.io/", [_Pokémon TCG_ card data]),
+  ("YGOPRODeck", "https://ygoprodeck.com/api-guide/", [_Yu-Gi-Oh!_ card data]),
+  ("MTG Developers", "https://docs.magicthegathering.io/", [_Magic: The Gathering_ card data]),
+  ("JustTCG", "https://justtcg.com/", [card price data]),
 ).map(d => {
-  let (api_name, api_link, tcg_name) = d
-  [#emph(api_name) #footnote_link(api_link) for the #emph(tcg_name) card data.]
+  let (api_name, api_link, data_type) = d
+  [#emph(api_name) #footnote_link(api_link) for the #data_type.]
 }))
 
 // TODO: Mention how we downloaded/cached card images to not kill the APIs (a.k.a., we rehosted the images).
-// TODO: Mention the card marketplace APIs we used.
 
-We hosted the backend server remotely on an AWS EC2 instance (using the free tier of AWS resources).
-// TODO: Speak more about dev ops.
-// TODO: Mention how web dev 1 class helped with dev ops since I had little-to-no prior experience.
-// TODO: CI/CD?
+I hosted the backend server remotely on an AWS EC2 instance.
+Initially, I was using the free tier of AWS resources to host the server (a `t2-micro` instance, which has 1 GiB of memory), but our computer vision models took up too much memory, and the backend server process kept being killed by the operating system.
+Thus, I upgraded the instance to a `t2.small` instance, which has 2 GiB of memory.
+I used AWS Elastic IP to ensure the IP address of the API was externally accessible and not dynamically changing.
+I also configured the DNS records on my personal website to allow for external access to the API on the frontend via an easy-to-remember URL #footnote_link("http://tradetracker.chasehark.com/docs").
+My web development 1 class and networking classes at the university gave me a lots of context and made this process pretty easy.
+
+I also built and configured a continuous integration pipeline using a separate EC2 instance.
+I leveraged "GitLab Runner", which is software provided by GitLab to automatically fetch code changes and trigger pipeline execution when certain events occur.
+I used this to run our backend unit tests, backend code formatting, and frontend code formatting whenever a pull request was created or updated.
+If any of these steps failed, the PR would show a pipeline failure badge on it, which would block merging until the code was updated to fix the errors.
 
 For our frontend application, we used the Expo framework, which is backed by React Native.
 Using a React Native-based framework allowed us to have a unified codebase for our iOS, Android, and web applications.
@@ -98,7 +104,8 @@ We also used a few minor libraries to aid in the frontend development process, i
 
 When we were in the pre-production phase of the project, we had a tough choice to make between using a React Native framework (like Expo) or the popular Flutter #footnote_link("https://flutter.dev/") framework.
 Both frameworks are geared toward making multi-platform (i.e., web, iOS, and Android) applications.
-Our team deliberated on this choice for a bit, but we ultimately decided on using Expo because most of us had at least some light React experience, meaning we wouldn't have a to learn a language/ecosystem from scratch (as would be the case with Flutter and the Dart ecosystem), and also because React is a much more popular library in the industry, so we were hoping this would help us gain some valuable experience that could be applied in an professional setting post-graduation.
+Our team deliberated on this choice for a bit, but we ultimately decided on using Expo because most of us had at least some light React experience, meaning we wouldn't have a to learn a language/ecosystem from scratch (as would be the case with Flutter and the Dart ecosystem).
+Also React is a much more popular library in the industry, so we were hoping this would help us gain some valuable experience that could be applied in an professional setting post-graduation.
 
 // TODO: Include if we put the app on the Google Play Store or Apple App Store.
 
@@ -109,7 +116,7 @@ We use several YOLO-based segmentation models to detect, isolate, and align the 
 As of writing, we employ a cropping and perspective transformation model specific to each card game (_Pokémon TCG_, _Yu-Gi-Oh!_, and _Magic: The Gathering_), which has yielded the most accurate results so far.
 The transformed images are then processed using the ImageHash Python library #footnote_link("https://pypi.org/project/ImageHash/") to compute both a perceptual hash and a difference hash, which capture the visual characteristics of the cards.
 These hashes allow us to measure similarity between a scanned image and known “model” card images.
-The hashes of all known cards are stored in a special type of search tree called a BK-tree #footnote_link("https://en.wikipedia.org/wiki/BK-tree"), enabling fast lookup of the closest matching card.
+The hashes of all known cards are stored in a special type of search tree called a BK-tree #footnote_link("https://en.wikipedia.org/wiki/BK-tree"), enabling a fast lookup of the closest matching card.
 // TODO: Update this if Thomas changes the way that the computer vision/object detection stuff works.
 
 We also planned a stretch feature of a separate moderation tool, where if users report offensive/inappropriate content, it would be flagged and be ready for review in this external application.
@@ -125,6 +132,8 @@ However, as of writing, we have prioritized other features.
   image("../assets/beta_authentication_ui_screenshot.png", height: 50%),
   caption: [Beta Authentication User Interface],
 )
+
+As of writing, we have currently published production builds to App Store Connect and Google Play Console for internal testing; we have successfully gotten the app to load and function properly on consumer devices!
 
 #pagebreak(weak: true)
 
@@ -225,7 +234,21 @@ I also regret not working on the project over the summer even a little bit (thou
 #pagebreak(weak: true)
 
 = Conclusion
-#lorem(100)
+The development of TradeTracker served as both a technical and collaborative learning experience that demonstrated the value of Agile methodologies in real-world software projects.
+By embracing Scrum principles such as sprint planning, retrospectives, and continuous integration, our team maintained a structured yet flexible workflow that enabled consistent progress, even amid the challenges of differing schedules and workloads.
+These practices helped us refine our communication, adapt to user feedback, and maintain a shared sense of accountability throughout the project's lifecycle.
+
+From a technical perspective, TradeTracker successfully integrates a full-stack architecture that combines FastAPI, SQLite, and Expo (React Native) into a cohesive platform for managing and trading collectible cards.
+The inclusion of features like card scanning, collection management, and user interaction demonstrates the potential of the application to provide meaningful value to TCG enthusiasts.
+While some stretch features---such as event posts and moderation tools---were not fully realized due to time constraints, the foundation laid by our design and development process provides a strong base for future improvements and expansions.
+
+Beyond the technical deliverables, this project highlighted the importance of iterative development and open communication in team-based environments.
+The feedback gathered from user studies reinforced the utility and appeal of the application while also identifying areas for further enhancement.
+Ultimately, TradeTracker not only met its primary objectives of facilitating collection management and social interaction within the TCG community but also served as a practical demonstration of how Agile practices can transform an academic project into a professional-grade product.
+
+In conclusion, this experience has deepened my understanding of both software engineering principles and collaborative project management.
+It reinforced that successful software development is about communication, adaptability, and delivering real value to users.
+I am proud of what our team accomplished and confident that the lessons learned from TradeTracker will carry forward into future professional endeavors.
 
 #pagebreak(weak: true)
 
