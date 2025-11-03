@@ -36,18 +36,6 @@ However, as the team member writing a thesis how we used agile practices, I alwa
 
 #pagebreak(weak: true)
 
-/*
-Tentative Outline:
-- Explanation of project (much more detail than above)
- - include system architecture design (e.g., REST), stuff with devops, computer vision stuff, etc
-- Use of agile/scrum
- - Results/failings from using that
-- User feedback (idk if this should be its own section)
-- Discussion (reflection on project as a whole and agile methodologies--where they worth doing?)
- - Further work? Like will the project keep going
- - Summary of paper/conclusion?
-*/
-
 = Background and Technical Requirements
 As mentioned previously, _TradeTracker_ is an application that aims to aid TCG players and collectors.
 Specifically, we identified the following user groups that would be inclined to use our app:
@@ -84,7 +72,8 @@ Another bonus of using FastAPI is that it automatically generates an OpenAPI spe
 We used a few other libraries in our backend server, including _pytest_ #footnote_link("https://docs.pytest.org/en/stable/") for comprehensive unit testing, _SQLModel_ #footnote_link("https://sqlmodel.tiangolo.com/") for database-code interaction, and _Alembic_ #footnote_link("https://alembic.sqlalchemy.org/en/latest/") to ease database migrations.
 We implemented user authentication and authorization using JSON web tokens, leveraging _bcrypt_ #footnote_link("https://pypi.org/project/bcrypt/") and _python-jose_ #footnote_link("https://python-jose.readthedocs.io/en/latest/"), alongside the Google Credentials API for Google account integration.
 Finally, we used a few external APIs to populate our databases with card data:
-// TODO: Mention more about testing and documentation
+
+// TODO: Mention more about testing and documentation, including how many unit tests and endpoints you made/had
 
 #list(..(
   ("Pokémon TCG Developers", "https://pokemontcg.io/", "Pokémon TCG"),
@@ -141,6 +130,7 @@ Agile provided us with a structure that encouraged asynchronous, continuous impr
 
 To start, my team leveraged GitLab's issue board feature to keep track of the work we had done and each sprint's progress (i.e., the "stories").
 Each of us had a pretty distinct role in the project, so determining who would take which issues/stories was pretty straightforward; I (and sometimes Thomas) would be assigned any backend issues, Thomas would be assigned to any computer vision/card scanning issues, and Jie and Andy would share frontend stories.
+Near the last few weeks of the project (in the final development phase), our roles became much looser as we rushed to finish out outstanding features and our personal rank-3 features, so stories were assigned to whoever had the capacity to complete them.
 // TODO: Talk more about this.
 
 #figure(
@@ -161,16 +151,42 @@ The sprint retrospective was a late addition to our sprint process since we have
 
 We began each sprint with an estimation of our currently open issues using story points.
 Story points @agile_alliance_glossary_points are a metric for estimating how difficult a task is or how long it will take.
-These meetings consisted of taking the issues in our backlog, triaging the issue (i.e., determining if the problem/feature described in the issue was already resolved or splitting the issue into multiple parts if necessary), and assigning it to the current sprint if applicable.
+These meetings consisted of taking the issues in our backlog, triaging the issues (i.e., determining if the problem/feature described in the issue was already resolved or splitting the issue into multiple parts if necessary), and assigning it to the current sprint if applicable.
 Moreover, we would hold vote on the issue to determine its "weight" (GitLab's representation of story points).
-We performed this vote by me counting down in voice chat, and everybody sending a number using Discord's text chat feature once the countdown finished.
-If we all unanimously voted, we would assign the story points to the story, and 
+We performed this vote by me counting down verbally in our meeting voice chat, and everybody sending a number using Discord's text chat feature as the countdown finished.
+If we all unanimously voted, we would assign the story points to the story, and continue onto the next story.
+Otherwise, we would have a quick discussion about possible unknowns and reasons for why we voted differently.
+We continued this process until we had a solid number of issues in our backlog that had story point estimates and were ready to be implemented.
 
-// Talk about code reviews
+My team also performed extensive code reviews as a part of our agile practices.
+I set up a rule in our GitLab project at the beginning of development that enforced that there needed to be one approval on a pull request (i.e., a set of code changes that a developer makes that is looking to be merged into the main branch of code) by another team member before the code could be merged onto the main development branch.
+This ensured that we didn't accidentally merge broken code, since another team member would need to review and test the pull request (PR) before approving it.
+This was also helped by the continuous integration system I set up, ensuring that all backend tests/formatting and frontend formatting passed before allowing the code to merge.
+Moreover, we also had a soft rule to add "acceptance criteria" to each of our PRs, giving the reviewer a small list of items to check for and test before giving their approval.
+For example, whenever I submitted a pull request containing some new backend endpoints, alongside adding unit tests that ensured the behavior of said endpoints were working, I would also add some acceptance criteria for the reviewer to test out each of the endpoints themselves using the automatically generated Swagger documentation.
 
-// Talk about user feedback
+In accordance with Agile methodologies, my team performed several user studies near the latter half of development to receive user feedback and determine which areas of the project needed most work or should be pivoted.
+Our users mostly consisted of TCG traders and collectors, while the rest of our users were individuals from different TCG-related roles such as TCG players and card shop owners.
+The feedback we received from traders and collectors is the most valuable because they comprise the largest portion of our prospective user-base.
+For our TCG players, we want to make sure the social aspects of our app and gameplay-related features are polished, like rulesets and card groupings.
+For our card shop owners, we wanted feedback on posts, collection management, and chats; they're our "power users".
+We also conducted a user study with a professional software developer to gauge their opinions and advice on our project. This was to get feedback on the frontend design that we might not have thought of otherwise due to our relatively limited amount of experience.
 
-In summary, this adapted Agile/Scrum structure worked well for our team.
+Most of our user studies were one-shots, with the notable exception being a TCG player who we met up with twice---the second time being after we implemented some small features and fixed some bugs based on their prior feedback.
+We attempted to have users try the app on a physical phone, taking on a "new user role" in the application.
+We started them out on the "login and register" page, and we tried to have our users be in control of the app themselves.
+However, when necessary, we pushed them towards areas of the app that we wanted them to interact with (i.e., the pages they hadn't explored yet).
+Moreover, some of the studies were done remotely over online platforms like Discord, so having the users get their hands on the app was difficult. In such situations, we screen-shared our own phones or an emulator view and asked the users what they'd like to tap and type.
+
+Across all of our user studies near the final phase of development, the general impression of the app was positive.
+Users voiced that the app has a clean layout, a smooth and easy navigation, and a good potential for collectors and traders to coexist.
+When asked to rate the application on a scale of 1 to 5 (with 1 being terrible and 5 being excellent), users gave the app a rating of 3.5 to 4.5, and most users rated the ease of use between 4 and 5 on average.
+This helps to show that we have a well-understood and easy to navigate interface, despite the fact that there are a few UI/UX issues that could've be touched upon.
+Ultimately, this user feedback helped us identify and fix immediate issues to make our app more targeted and helpful to our prospective users.
+
+// TODO: Sprint retrospectives
+
+In summary, this adapted Agile/Scrum structure worked well for our team overall.
 It provided a consistent rhythm for development while remaining flexible enough to accommodate external constraints, such as academic deadlines and the summer development pause.
 The iterative cycle of planning, development, and reflection kept the project organized, motivated us to deliver tangible progress every sprint, and allowed us to look back on our recent progress and adapt our development processes to be more efficient and manageable.
 However, we also encountered challenges, particularly around accurately coordinating schedules and maintaining our typical development cadence during busier academic weeks.
@@ -179,7 +195,17 @@ Despite these hurdles, Agile and Scrum proved to be valuable frameworks for main
 #pagebreak(weak: true)
 
 = Reflection
-#lorem(100)
+I think our project turned out pretty good.
+We successfully created a full-stack application that has many valuable features, such as card scanning, collection management, and user interaction.
+I was also generally pleased with our usage of Agile and Scrum methodologies.
+While sometimes it did feel like I was forcing my teammates to perform these seemingly "time-wasting" activities, I believe it helped keep our team on track despite some hiccups in development.
+Estimation helped us keep a model of how difficult certain tasks would be and allowed us to allocate tasks between members much more fairly.
+Sprint retrospectives gave us a specific time to be candid with one another and restructure how we worked together as a team.
+
+Despite my general positivity, I do think our project had a lot more potential for features and UI polish.
+Unfortunately, one of my teammates became much less responsive and active on the project in the during the latter half of development, which hampered our progress and required me and the other two teammates to pick up the slack, which resulted in us accomplishing less.
+For example, one of our prospective features were "event posts", where tournament owners or card shop owners could make posts tagged with a time and location describing the event that they are hosting (including what card games/rulesets were being played, prizes, etc.), but this was scrapped due to our limited development bandwidth.
+I also regret not working on the project over the summer even a little bit (though I think I have a good excuse, as I was working as a full-time software engineer), as that would've given us a good boost going into our second semester of development, where time is much more valuable.
 
 #pagebreak(weak: true)
 
