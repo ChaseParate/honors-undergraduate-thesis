@@ -27,7 +27,7 @@ Agile is an approach to developing software that focuses on adapting to changes 
 Scrum is a product development framework that is often used alongside Agile, which includes organizing tasks into lists called "backlogs" and fixed intervals called "sprints" @agile_alliance_glossary_scrum.
 At the end of each sprint, the team is to meet to review the results of the sprint and perform a retrospective, reflecting on how things went during the sprint.
 Moreover, Scrum describes a few roles, such as the "Scrum Master" and "Product Owner" to facilitate the completion of tasks through the backlogs and sprints.
-For our project, we applied these two practices by organizing our work into two-week sprints, performing stand-up meetings twice a week, estimating issues at the beginning of every sprint, and performing a sprint retrospective at the end of each sprint.
+For our project, we applied these two practices by organizing our work into two-week sprints, performing stand-up meetings twice a week (alongside meetings with the course staff once a week), estimating issues at the beginning of every sprint, and performing a sprint retrospective at the end of each sprint.
 We didn't perform all of the different techniques suggested by the Scrum framework---part of working in an Agile format is to do whatever works best for the team, so we stuck with what was most comfortable for us, while factoring in our shared feedback from sprint retrospectives.
 Thus, we did not intentionally allocate specific "Scrum Master" or "Product Owner" roles; we don't have a formal project manager or anything like that---we just treated each other as equal software developers.
 However, as the team member writing a thesis how we used agile practices, I always led meetings and made sure that our issue board was up to date, so I suppose I was acting as an implicit defacto "Scrum Master".
@@ -150,7 +150,7 @@ Near the end of each sprint (i.e., the second Wednesday of the sprint), we perfo
 The sprint retrospective was a late addition to our sprint process since we have been working quite well as a team, so we have only performed a few as of writing.
 
 We began each sprint with an estimation of our currently open issues using story points.
-Story points @agile_alliance_glossary_points are a metric for estimating how difficult a task is or how long it will take.
+Story points @agile_alliance_glossary_points (also known as glossary points) are a metric for estimating how difficult a task is or how long it will take.
 These meetings consisted of taking the issues in our backlog, triaging the issues (i.e., determining if the problem/feature described in the issue was already resolved or splitting the issue into multiple parts if necessary), and assigning it to the current sprint if applicable.
 Moreover, we would hold vote on the issue to determine its "weight" (GitLab's representation of story points).
 We performed this vote by me counting down verbally in our meeting voice chat, and everybody sending a number using Discord's text chat feature as the countdown finished.
@@ -158,7 +158,7 @@ If we all unanimously voted, we would assign the story points to the story, and 
 Otherwise, we would have a quick discussion about possible unknowns and reasons for why we voted differently.
 We continued this process until we had a solid number of issues in our backlog that had story point estimates and were ready to be implemented.
 
-My team also performed extensive code reviews as a part of our agile practices.
+My team also performed extensive code reviews as a part of our Scrum practices.
 I set up a rule in our GitLab project at the beginning of development that enforced that there needed to be one approval on a pull request (i.e., a set of code changes that a developer makes that is looking to be merged into the main branch of code) by another team member before the code could be merged onto the main development branch.
 This ensured that we didn't accidentally merge broken code, since another team member would need to review and test the pull request (PR) before approving it.
 This was also helped by the continuous integration system I set up, ensuring that all backend tests/formatting and frontend formatting passed before allowing the code to merge.
@@ -184,7 +184,17 @@ When asked to rate the application on a scale of 1 to 5 (with 1 being terrible a
 This helps to show that we have a well-understood and easy to navigate interface, despite the fact that there are a few UI/UX issues that could've be touched upon.
 Ultimately, this user feedback helped us identify and fix immediate issues to make our app more targeted and helpful to our prospective users.
 
-// TODO: Sprint retrospectives
+One of the final Scrum activities my team performed were sprint retrospectives.
+On the following meeting after a sprint ended, I would create a Google Doc with the following headings: "What went well during last sprint?", "What went poorly during last sprint?", "What could we improve on as a team?", and "Shoutouts".
+Then, I would set a timer for about 5 minutes, and we would all write a few bullet points about our thoughts on each heading.
+The final heading, "Shoutouts", was reserved for giving recognition for other teammates for especially great work.
+Once the timer expired, we would take turns reading out what we wrote about under each of the headings, and others would chime in if they agreed or had any thoughts on the feedback.
+
+These sprint reviews were very helpful for gauging the opinions of my teammates and state/morale of the team as a whole.
+They gave us actionable feedback on what we were struggling with and allowed us to discuss how we could address these issues.
+For example, a common piece of feedback we almost unanimously shared was that we weren't communicating enough.
+We addressed this by having everyone make an effort to give status/progress updates asynchronously over Discord chat on days that we weren't meeting up.
+This communication issue likely would not have been brought to light nor resolved if not for these sprint retrospective activities.
 
 In summary, this adapted Agile/Scrum structure worked well for our team overall.
 It provided a consistent rhythm for development while remaining flexible enough to accommodate external constraints, such as academic deadlines and the summer development pause.
