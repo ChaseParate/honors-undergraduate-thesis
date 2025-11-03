@@ -121,6 +121,11 @@ However, as of writing, we have prioritized other features.
   caption: [System Architecture Diagram],
 )
 
+#figure(
+  image("../assets/beta_authentication_ui_screenshot.png", height: 50%),
+  caption: [Beta Authentication User Interface],
+)
+
 #pagebreak(weak: true)
 
 = Usage of Agile and Scrum
