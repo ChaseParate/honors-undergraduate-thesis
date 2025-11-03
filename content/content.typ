@@ -2,19 +2,19 @@
 
 = Introduction
 
-_TradeTracker_ was developed for the University of Utah's Kahlert School of Computing senior capstone project.
+_TradeTracker_ was developed for the University of Utah's Kahlert School of Computing senior capstone project during the Spring 2025 and Fall 2025 semesters.
 _TradeTracker_ is a mobile and web application that eases some of the tasks that trading card game (TCG) collectors and players face when participating in the hobby.
 A very common problem that TCG collectors face is managing their collection; there are thousands of trading cards in the most popular TCGs.
 For a TCG collector to determine if they own a card, they need to manually search through their physical collection of cards, or manually query and maintain a digital record of collected cards.
 Remembering details about every card that one owns, like the current market price, is impossible, so many collectors turn to external tools, such as _TCGPlayer_, to determine the value of individual cards.
+
 Another major problem that TCG players face is socialization.
-
-Almost all of the popular TCG formats require multiple players, so it's essential to find other people to play with.
+All currently popular TCG formats require multiple players, so it's essential to find other people to play with.
 TCG players either need to be "in the know" to find events and tournaments where they can play with others, or they need to do lots of research across many platforms to find nearby card shops and their event schedules.
-Moreover, players being able to readily trade cards with players is a very important part of the hobby (hence it's titularity) since it encourages people to experiment with more strategies when playing and socialize with others.
+Moreover, players being able to readily trade cards with players is a very important part of the hobby (hence it's titularity) since it encourages people to experiment with different card types and strategies when playing, along with the inherent socialization required to trade with others.
 
-_TradeTracker_ addresses the problems of manual collection management and cumbersome sociability by facilitating card collection management and giving players an open forum to socialize in.
-The application eases collection management by allowing users to scan a photo of one or more cards with their camera, after which the application with identify the card(s) and prompt the user to confirm that the cards were identified correctly and to continue with adding the cards to their virtual collect.
+_TradeTracker_ addresses the problems of manual collection management and cumbersome sociability by facilitating card collection management and giving players a dedicated, centralized forum to socialize in.
+The application eases collection management by allowing users to scan a photo of one or more cards with their camera, after which it will identify the card(s), prompt the user to confirm that the cards were identified correctly, continue with adding the cards to their virtual collection.
 Once a user verifies that the cards were correctly scanned and added to their collection, they can easily search and filter through their collection to see more details about the card, including it's current market price.
 The application eases socialization by allowing users to submit posts that other users can see and interact with, along with having in-app direct messaging and trading functionality.
 For example, one user can make a post saying that they are willing to trade a certain card for a certain other card.
@@ -29,8 +29,8 @@ At the end of each sprint, the team is to meet to review the results of the spri
 Moreover, Scrum describes a few roles, such as the "Scrum Master" and "Product Owner" to facilitate the completion of tasks through the backlogs and sprints.
 For our project, we applied these two practices by organizing our work into two-week sprints, performing stand-up meetings twice a week (alongside meetings with the course staff once a week), estimating issues at the beginning of every sprint, and performing a sprint retrospective at the end of each sprint.
 We didn't perform all of the different techniques suggested by the Scrum framework---part of working in an Agile format is to do whatever works best for the team, so we stuck with what was most comfortable for us, while factoring in our shared feedback from sprint retrospectives.
-Thus, we did not intentionally allocate specific "Scrum Master" or "Product Owner" roles; we don't have a formal project manager or anything like that---we just treated each other as equal software developers.
-However, as the team member writing a thesis how we used agile practices, I always led meetings and made sure that our issue board was up to date, so I suppose I was acting as an implicit defacto "Scrum Master".
+Thus, we did not intentionally allocate specific "Scrum Master" or "Product Owner" roles; we treated each other as equal software developers.
+However, as the team member writing a thesis how we used agile practices, I always led meetings and made sure that our issue board was up to date, so I suppose I was acting as a defacto "Scrum Master".
 
 // Should I put anything else here?
 
@@ -47,29 +47,29 @@ Specifically, we identified the following user groups that would be inclined to 
 - Tournament/event organizers
 
 Numerous other mobile apps provide similar card scanning/identification functionality, including _Poke TCG_ #footnote_link("https://apps.apple.com/us/app/pok%C3%A9-tcg-scanner-dragon-shield/id1199495742"), _Collectr_ #footnote_link("https://apps.apple.com/us/app/collectr-tcg-collector-app/id1603892248"), and _PokeTCG Sim_ #footnote_link("https://apps.apple.com/us/app/poketcg-sim-open-card-packs/id1635855177").
-These listed apps primarily focus on the financial aspect of collecting cards, but not so much the social and community-driven aspects.
-These apps target the "investor" and "influencer" user base, who are primarily interested in making a profit on the card market instead of the "game" parts of TCGs.
+These apps primarily focus on the financial aspect of collecting cards, but not so much the social and community-driven aspects.
+They primarily target the "investor" and "influencer" user base, who are interested in making a profit on the card market instead of the "game" parts of TCGs.
 Our app aims to cater to both financially and community-driven TCG consumers.
 We will provide similar services, like card price lookup and integration with card marketplaces to accommodate financially-driven players, as well as community-driven resources like event listings and inter-user communication.
 Also, our app is currently supporting the three most popular trading card games in the United States: _Pokémon TCG_, _Yu-Gi-Oh!_, and _Magic: The Gathering_.
 
 _TradeTracker_ was built by four developers in about 6 months of active development time, with each developer spending approximately 10 hours per week on the product.
-Development started in the latter half of the Spring 2025 semester (around April 2025), was paused over the summer (from around May 2025 to late August 2025), and was resumed at the beginning of the Fall 2025 semester (late August 2025).
+Development started in the latter half of the Spring 2025 semester (around April), was paused over the summer (from around May to late August), was resumed at the beginning of the Fall 2025 semester (late August), and will be finished near the end of the Fall 2025 semester (late November).
 We used GitLab for hosting our code repository, issue board, and wiki.
 The developers on the project were:
 
 - Chase Harkcom (me), primary backend developer and DevOps engineer.
 - Thomas Stratford, computer vision lead and secondary backend developer.
-- Andy Hsu, frontend developer.
+- Andy Hsu, full-stack developer.
 - Jie Lin, frontend developer.
 
 We used the FastAPI #footnote_link("https://fastapi.tiangolo.com/") library for our backend server/REST API and SQLite for our database.
 We chose FastAPI because Andy and I had just used it in our _Web Development 2_ course here at the University of Utah.
-Moreover, we considered using Django #footnote_link("https://www.djangoproject.com/") (the framework that was used in the _Web Development 1_ class) instead, but we ultimately chose FastAPI due to it allowing for much more customizability with how the application lifecycle runs (easing the usage the image classification/computer vision libraries that will be mentioned later), it being much more popular in industry, and we just preferred the framework more overall.
+We considered using Django #footnote_link("https://www.djangoproject.com/") (the framework that was used in the _Web Development 1_ class) instead, but we ultimately chose FastAPI due to it allowing for much more customizability with how the application lifecycle runs (easing the usage the image classification/computer vision libraries that will be mentioned later), it being much more popular in industry, and we just preferred the framework more overall.
 Django is more attuned for being a full-stack web framework, while we only cared about having a backend server/API, so FastAPI seemed like the best fit overall.
 Another bonus of using FastAPI is that it automatically generates an OpenAPI specification for API routes, meaning we could easily generate Swagger API documentation and automate route/type synchronization between the frontend and backend.
 
-We used a few other libraries in our backend server, including _pytest_ #footnote_link("https://docs.pytest.org/en/stable/") for comprehensive unit testing, _SQLModel_ #footnote_link("https://sqlmodel.tiangolo.com/") for database-code interaction, and _Alembic_ #footnote_link("https://alembic.sqlalchemy.org/en/latest/") to ease database migrations.
+We used a few other libraries in our backend server, including _pytest_ #footnote_link("https://docs.pytest.org/en/stable/") for comprehensive unit testing, _SQLModel_ #footnote_link("https://sqlmodel.tiangolo.com/") for database-code interaction, and _Alembic_ #footnote_link("https://alembic.sqlalchemy.org/en/latest/") to create automated database migrations.
 As of writing, we have 44 endpoints and 108 unit tests for those endpoints, testing all possible errors that can be thrown (e.g., not authenticated, unauthorized resource access, etc).
 We implemented user authentication and authorization using JSON web tokens, leveraging _bcrypt_ #footnote_link("https://pypi.org/project/bcrypt/") and _python-jose_ #footnote_link("https://python-jose.readthedocs.io/en/latest/"), alongside the Google Credentials API for Google account integration.
 Finally, we used a few external APIs to populate our databases with card data:
@@ -91,16 +91,17 @@ Initially, I was using the free tier of AWS resources to host the server (a `t2-
 Thus, I upgraded the instance to a `t2.small` instance, which has 2 GiB of memory.
 I used AWS Elastic IP to ensure the IP address of the API was externally accessible and not dynamically changing.
 I also configured the DNS records on my personal website to allow for external access to the API on the frontend via an easy-to-remember URL #footnote_link("http://tradetracker.chasehark.com/docs").
-My web development 1 class and networking classes at the university gave me a lots of context and made this process pretty easy.
+My _Web Development 1_ and _Computer Networking_ classes at the university provided me lots of context for accomplishing these tasks.
 
-I also built and configured a continuous integration pipeline using a separate EC2 instance.
+I also built and configured a continuous integration (CI) pipeline using a separate EC2 instance.
 I leveraged "GitLab Runner", which is software provided by GitLab to automatically fetch code changes and trigger pipeline execution when certain events occur.
 I used this to run our backend unit tests, backend code formatting, and frontend code formatting whenever a pull request was created or updated.
 If any of these steps failed, the PR would show a pipeline failure badge on it, which would block merging until the code was updated to fix the errors.
+I did not get around to creating a continuous deployment (CD) pipeline; we merged to our production branch only at the end of each sprint, so manually uploading the files to the EC2 instance was not a large hassle.
 
-For our frontend application, we used the Expo framework, which is backed by React Native.
+For our frontend application, we used the _Expo_ #footnote_link("https://expo.dev/") framework, which is backed by _React Native_.
 Using a React Native-based framework allowed us to have a unified codebase for our iOS, Android, and web applications.
-We also used a few minor libraries to aid in the frontend development process, including _VisionCamera_ #footnote_link("https://react-native-vision-camera.com/") for more camera features than Expo itself provided, _Tailwind CSS_ #footnote_link("https://tailwindcss.com/")/NativeWind #footnote_link("https://www.nativewind.dev/") for easier and more ergonomic component styling, _TanStack Query_ #footnote_link("https://tanstack.com/query/") to simplify query state and resource management, and _HeyAPI_ #footnote_link("https://heyapi.dev/openapi-ts/get-started/") for backend API type synchronization on the frontend.
+We also used a few minor libraries to aid in the frontend development process, including _VisionCamera_ #footnote_link("https://react-native-vision-camera.com/") which game us more camera features than the Expo SDK itself provided, _Tailwind CSS_ #footnote_link("https://tailwindcss.com/")/NativeWind #footnote_link("https://www.nativewind.dev/") for easier and more ergonomic component styling, _TanStack Query_ #footnote_link("https://tanstack.com/query/") to simplify query state and resource management, and _HeyAPI_ #footnote_link("https://heyapi.dev/openapi-ts/get-started/") for backend API type synchronization on the frontend.
 
 When we were in the pre-production phase of the project, we had a tough choice to make between using a React Native framework (like Expo) or the popular Flutter #footnote_link("https://flutter.dev/") framework.
 Both frameworks are geared toward making multi-platform (i.e., web, iOS, and Android) applications.
@@ -112,16 +113,18 @@ Also React is a much more popular library in the industry, so we were hoping thi
 The final facet of our application is the card scanning computer vision module, which we created to identify trading cards based on scanned images from the mobile application.
 This module runs on the backend behind an API endpoint.
 When a user scans a card in the app, the image is sent to the backend through that endpoint, where the system attempts to identify and return the canonical identity of the scanned card.
-We use several YOLO-based segmentation models to detect, isolate, and align the cards from the provided image.
+We use several YOLO-based segmentation models (which Thomas trained himself) to detect, isolate, and align the cards from the provided image.
 As of writing, we employ a cropping and perspective transformation model specific to each card game (_Pokémon TCG_, _Yu-Gi-Oh!_, and _Magic: The Gathering_), which has yielded the most accurate results so far.
 The transformed images are then processed using the ImageHash Python library #footnote_link("https://pypi.org/project/ImageHash/") to compute both a perceptual hash and a difference hash, which capture the visual characteristics of the cards.
-These hashes allow us to measure similarity between a scanned image and known “model” card images.
-The hashes of all known cards are stored in a special type of search tree called a BK-tree #footnote_link("https://en.wikipedia.org/wiki/BK-tree"), enabling a fast lookup of the closest matching card.
+These hashes allow us to measure similarity between a scanned image and reference card images.
+The hashes of all known cards are stored in a special type of search tree called a BK-tree #footnote_link("https://en.wikipedia.org/wiki/BK-tree"), enabling a fast lookup of the closest matching card at runtime.
 // TODO: Update this if Thomas changes the way that the computer vision/object detection stuff works.
 
 We also planned a stretch feature of a separate moderation tool, where if users report offensive/inappropriate content, it would be flagged and be ready for review in this external application.
 However, as of writing, we have prioritized other features.
 // TODO: Update status of moderation tool?
+
+Also, as of writing, we have currently published production builds to App Store Connect and Google Play Console for internal testing; we have successfully gotten the app to load and function properly on consumer devices!
 
 #figure(
   image("../assets/system_architecture_diagram.png"),
@@ -133,23 +136,20 @@ However, as of writing, we have prioritized other features.
   caption: [Beta Authentication User Interface],
 )
 
-As of writing, we have currently published production builds to App Store Connect and Google Play Console for internal testing; we have successfully gotten the app to load and function properly on consumer devices!
-
 #pagebreak(weak: true)
 
 = Usage of Agile and Scrum
 Throughout the development of _TradeTracker_, we followed an Agile methodology guided by Scrum principles.
 This approach allowed our team to remain flexible and adaptive as our project evolved, particularly when balancing our external academic and personal responsibilities alongside our varying skill sets.
-Agile provided us with a structure that encouraged asynchronous, continuous improvement and collaboration while emphasizing working software over rigid planning, while Scrum gave us a template for determining what should be discussed in each of our meetings.
+Agile provided us with a structure that encouraged asynchronous, continuous improvement and collaboration while emphasizing working software over rigid planning, while Scrum gave us a template for determining what should be discussed and performed in each of our meetings.
 
 To start, my team leveraged GitLab's issue board feature to keep track of the work we had done and each sprint's progress (i.e., the "stories").
 Each of us had a pretty distinct role in the project, so determining who would take which issues/stories was pretty straightforward; I (and sometimes Thomas) would be assigned any backend issues, Thomas would be assigned to any computer vision/card scanning issues, and Jie and Andy would share frontend stories.
 Near the last few weeks of the project (in the final development phase), our roles became much looser as we rushed to finish out outstanding features and our personal rank-3 features, so stories were assigned to whoever had the capacity to complete them.
-// TODO: Talk more about this.
 
 #figure(
   image("../assets/issue_board.png"),
-  caption: [Issue Board],
+  caption: [Issue Board During the Beta Phase],
 )
 
 My team met on Monday and Wednesday mornings remotely over Discord for about an hour.
@@ -161,7 +161,7 @@ The capstone course is separated into 3 sets of four weeks (for the Alpha, Beta,
 At our first meeting of a new sprint, we would perform issue estimation.
 Throughout the sprint we all created new issues as needed that would be further triaged at the aforementioned meeting.
 Near the end of each sprint (i.e., the second Wednesday of the sprint), we performed a sprint retrospective, where we spent time discussing what went well, what went poorly, how we could improve as a team, and some general shoutouts to praise any exceptional work.
-The sprint retrospective was a late addition to our sprint process since we have been working quite well as a team, so we have only performed a few as of writing.
+The sprint retrospective was a late addition to our sprint process, so we have only performed a few as of writing.
 
 We began each sprint with an estimation of our currently open issues using story points.
 Story points @agile_alliance_glossary_points (also known as glossary points) are a metric for estimating how difficult a task is or how long it will take.
@@ -174,8 +174,8 @@ We continued this process until we had a solid number of issues in our backlog t
 
 My team also performed extensive code reviews as a part of our Scrum practices.
 I set up a rule in our GitLab project at the beginning of development that enforced that there needed to be one approval on a pull request (i.e., a set of code changes that a developer makes that is looking to be merged into the main branch of code) by another team member before the code could be merged onto the main development branch.
-This ensured that we didn't accidentally merge broken code, since another team member would need to review and test the pull request (PR) before approving it.
-This was also helped by the continuous integration system I set up, ensuring that all backend tests/formatting and frontend formatting passed before allowing the code to merge.
+This ensured that we didn't accidentally merge broken code, since another team member would need to review and test the pull request (PR) before approving it to be merged.
+The approval process was also aided by the continuous integration system I set up, ensuring that all backend tests/formatting and frontend formatting passed before allowing the code to merge.
 Moreover, we also had a soft rule to add "acceptance criteria" to each of our PRs, giving the reviewer a small list of items to check for and test before giving their approval.
 For example, whenever I submitted a pull request containing some new backend endpoints, alongside adding unit tests that ensured the behavior of said endpoints were working, I would also add some acceptance criteria for the reviewer to test out each of the endpoints themselves using the automatically generated Swagger documentation.
 
