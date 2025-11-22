@@ -4,7 +4,7 @@
 
 #let cover_page_approvers = (
   (name: "John Davison de St. Germain", role: "Faculty Thesis Mentor"),
-  (name: "[Your Department Chair Name]", role: "Chair, Department of [XXXX]"), // TODO: Update this.
+  (name: "Dr. Mary Hall", role: "Director of the Kalhert School of Computing"),
   (name: "Pratik Soni", role: "Departmental Honors Liaison"),
   (name: "Monisha Pasupathi, PhD", role: "Dean, Honors College"),
 )
