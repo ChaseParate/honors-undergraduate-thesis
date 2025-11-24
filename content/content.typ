@@ -3,6 +3,7 @@
 = Introduction
 
 _TradeTracker_ is a mobile and web application that was developed for the University of Utah's Kahlert School of Computing senior capstone project during the Spring 2025 and Fall 2025 semesters.
+_TradeTracker_ was developed by, Andy Hsu, Jie Lin, Thomas Stratford, and myself (Chase Harkcom).
 _TradeTracker_ eases some of the difficulties that trading card game (TCG) collectors and players face when participating in the hobby.
 A very common problem that TCG collectors face is managing their collection; there are thousands of trading cards in the most popular TCGs.
 For a TCG collector to determine if they own a card, they need to manually search through their physical collection of cards or manually query and maintain a digital record of collected cards.
@@ -117,23 +118,51 @@ As of writing, we employ a cropping and perspective transformation model specifi
 The transformed images are then processed using the ImageHash Python library #footnote_link("https://pypi.org/project/ImageHash/") to compute both a perceptual hash and a difference hash, which capture the visual characteristics of the cards.
 These hashes allow us to measure similarity between a scanned image and reference card images.
 The hashes of all known cards are stored in a special type of search tree called a BK-tree #footnote_link("https://en.wikipedia.org/wiki/BK-tree"), enabling a fast lookup of the closest matching card at runtime.
+@system_architecture_diagram shows a wholistic diagram of our application's architecture.
 // TODO: Update this if Thomas changes the way that the computer vision/object detection stuff works.
 
 We also planned a stretch feature of a separate moderation tool, where if users report offensive/inappropriate content, it would be flagged and be ready for review in this external application.
 However, as of writing, we have prioritized other features.
 // TODO: Update status of moderation tool?
 
-Also, as of writing, we have currently published production builds to App Store Connect and Google Play Console for internal testing; we have successfully gotten the app to load and function properly on consumer devices!
+Also, as of writing, we have currently published production builds to Apple's App Store Connect and Google Play Console for internal testing; we have successfully gotten the app to load and function properly on consumer devices.
+However, we don't plan on publishing publicly to the Apple App Store or Google Play Store.
+
+Part of the capstone requirements was that each of my teammates and I were supposed to develop one or more "rank-3" feature (i.e., a substantial feature that is secondary to the core app usage) by ourselves.
+I implemented push notifications into our app (see @push_notifications_diagram for a diagram of how this was architected), alongside live updates to chats and posts.
+Andy developed the wishlist feature (see @wishlist_ui), alongside searching and filtering through posts.
+Thomas developed advanced card groupings (including page tags for binders and legality checks for decks), advanced card sorting and filtering (see @library_filters_ui), and card data pagination.
+Jie worked on polishing the UI on iOS and web builds (see @beta_auth_ui and @final_auth_ui), but as of our final demonstration to the course staff, this is incomplete.
 
 #figure(
   image("../assets/system_architecture_diagram.png"),
   caption: [System Architecture Diagram],
-)
+) <system_architecture_diagram>
 
 #figure(
-  image("../assets/beta_authentication_ui_screenshot.png", height: 50%),
+  image("../assets/push_notifications_diagram.png"),
+  caption: [Push Notifications Diagram],
+) <push_notifications_diagram>
+
+#figure(
+  image("../assets/wishlist_ui_screenshot.png", height: 45%),
+  caption: [Wishlist User Interface],
+) <wishlist_ui>
+
+#figure(
+  image("../assets/wishlist_ui_screenshot.png", height: 45%),
+  caption: [Wishlist User Interface],
+) <library_filters_ui>
+
+#figure(
+  image("../assets/beta_authentication_ui_screenshot.png", height: 45%),
   caption: [Beta Authentication User Interface],
-)
+) <beta_auth_ui>
+
+#figure(
+  image("../assets/final_authentication_ui_screenshot.png", height: 45%),
+  caption: [Final Authentication User Interface],
+) <final_auth_ui>
 
 #pagebreak(weak: true)
 
