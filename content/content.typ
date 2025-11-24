@@ -132,7 +132,7 @@ Part of the capstone requirements was that each of my teammates and I were suppo
 I implemented push notifications into our app (see @push_notifications_diagram for a diagram of how this was architected), alongside live updates to chats and posts.
 Andy developed the wishlist feature (see @wishlist_ui), alongside searching and filtering through posts.
 Thomas developed advanced card groupings (including page tags for binders and legality checks for decks), advanced card sorting and filtering (see @library_filters_ui), and card data pagination.
-Jie worked on polishing the UI on iOS and web builds (see @beta_auth_ui and @final_auth_ui), but as of our final demonstration to the course staff, this is incomplete.
+Jie worked on polishing the UI on iOS and web builds (see @beta_auth_ui and @final_auth_ui), but as of our final demonstration to the course staff, this has been left incomplete.
 
 #figure(
   image("../assets/system_architecture_diagram.png"),
@@ -171,14 +171,21 @@ Throughout the development of _TradeTracker_, we followed an Agile methodology g
 This approach allowed our team to remain flexible and adaptive as our project evolved, particularly when balancing our external academic and personal responsibilities alongside our varying skill sets.
 Agile provided us with a structure that encouraged asynchronous, continuous improvement, and collaboration while emphasizing working software over rigid planning, while Scrum gave us a template for determining what should be discussed and performed in each of our meetings.
 
-To start, my team leveraged GitLab's issue board feature to keep track of the work we had done and each sprint's progress (i.e., the "stories").
+To start, my team leveraged GitLab's issue board (see @issue_board) feature to keep track of the work we had done and each sprint's progress (i.e., the "stories").
 Each of us had a pretty distinct role in the project, so determining who would take which issues/stories was pretty straightforward; I (and sometimes Thomas) would be assigned any backend issues, Thomas would be assigned to any computer vision/card scanning issues, and Jie and Andy would share frontend stories.
 Near the last few weeks of the project (in the final development phase), our roles became much looser as we rushed to finish out our outstanding features and our personal rank-3 features, so stories were assigned to whoever had the capacity to complete them.
 
 #figure(
   image("../assets/issue_board.png"),
   caption: [Issue Board During the Beta Phase],
-)
+) <issue_board>
+
+We leveraged GitLab's labels to keep track of the state of each story (i.e., "TODO", "In Progress", "Code Review", and "Done"), the "weight" field to assign "story points" to each story, which will elaborated upon later, and the "iteration" field to keep track of which "sprint" the story was to be completed in.
+See @issue_details for an example of a specific issue with these details assigned.
+#figure(
+  image("../assets/issue_details.png"),
+  caption: [Details Page of a Specific Issue],
+) <issue_details>
 
 My team met on Monday and Wednesday mornings remotely over Discord for about an hour.
 At the beginning of each meeting, we would start with a short stand-up section, where each member of the team would briefly discuss what they worked on since the last meeting, what they were planning on working on until the next meeting, and any blockers they had encountered since the previous meeting.
