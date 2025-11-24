@@ -225,7 +225,20 @@ Across all of our user studies near the final phase of development, the general 
 Users voiced that the app has a clean layout, a smooth and easy navigation, and a good potential for collectors and traders to coexist.
 When asked to rate the application on a scale of 1 to 5 (with 1 being terrible and 5 being excellent), users gave the app a rating of 3.5 to 4.5, and most users rated the ease of use between 4 and 5 on average.
 This helps to show that we have a well-understood and easy-to-navigate interface, despite the fact that there are a few UI/UX issues that could have be touched upon.
+For an example of some feedback we received and acted upon due to the user review, see @user_study_ui_before and @user_study_ui_after; before the user studies, we had just typed in the user IDs of the users we wanted to create chats with when testing, without.
+However, this is obviously not helpful for an end-user---these user IDs aren't even visible to users!
+Thus, we prioritized fixing this issue, and ended up with a system where you could scroll and search through users by their name.
 Ultimately, this user feedback helped us identify and fix immediate issues to make our app more targeted and helpful to our prospective users.
+
+#figure(
+  image("../assets/user_study_ui_screenshot_before.png", height: 45%),
+  caption: [Chat Creation UI before the User Studies],
+) <user_study_ui_before>
+
+#figure(
+  image("../assets/user_study_ui_screenshot_after.png", height: 45%),
+  caption: [Chat Creation UI after the User Studies],
+) <user_study_ui_after>
 
 One of the final Scrum activities my team performed was sprint retrospectives.
 In the following meeting after a sprint ended, I would create a Google Doc with the following headings: "What went well during the last sprint?", "What went poorly during the last sprint?", "What could we improve on as a team?", and "Shoutouts".
