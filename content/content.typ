@@ -2,8 +2,7 @@
 
 = Introduction
 
-_TradeTracker_ is a mobile and web application that was developed for the University of Utah's Kahlert School of Computing senior capstone project during the Spring 2025 and Fall 2025 semesters.
-_TradeTracker_ was developed by, Andy Hsu, Jie Lin, Thomas Stratford, and myself (Chase Harkcom).
+_TradeTracker_ is a mobile and web application that was developed for the University of Utah's Kahlert School of Computing senior capstone project during the Spring 2025 and Fall 2025 semesters by Andy Hsu, Jie Lin, Thomas Stratford, and myself (Chase Harkcom).
 _TradeTracker_ eases some of the difficulties that trading card game (TCG) collectors and players face when participating in the hobby.
 A very common problem that TCG collectors face is managing their collection; there are thousands of trading cards in the most popular TCGs.
 For a TCG collector to determine if they own a card, they need to manually search through their physical collection of cards or manually query and maintain a digital record of collected cards.
@@ -271,14 +270,23 @@ Despite these hurdles, Agile and Scrum proved to be valuable frameworks for main
 Overall, I feel our project was successful, demonstrating both solid technical implementation and meaningful collaboration.
 We successfully created a full-stack application that has many valuable features, such as card scanning, collection management, and user interaction.
 I was also generally pleased with our usage of Agile and Scrum methodologies.
-While sometimes it did feel like I was forcing my teammates to perform these seemingly "time-wasting" activities, I believe it helped keep our team on track despite some hiccups in development.
-Estimation helped us keep a model of how difficult certain tasks would be and allowed us to allocate tasks between members much more fairly.
+While sometimes it did feel like I was forcing my teammates to perform these seemingly "time-wasting" activities, I also believe it helped keep our team on track despite some hiccups in development.
+For example, doing stand-up at the beginning of every meeting helped "break the ice" a bit, and helped spawn discussion regarding what parts of the application we needed to prioritize and what assignments in class we needed to keep up to date with.
+It also helped many of us stay on top of the work that we were doing.
+There were several times where one team member (myself included) would report something along the lines of, "I actually didn't get anything done since last meeting", which was not only a cause for self-reflection in the team member, but also caused some implicit peer-pressure to keep the development cadence up.
+Sprint estimation helped us keep a model of how difficult certain tasks would be and allowed us to allocate tasks between members much more fairly.
+I don't think this affected our development too much, but it was a helpful gut check for how difficult a task was and provided a pseudo-justification for why a certain issues may be blocking a developer for multiple days.
 Sprint retrospectives gave us a specific time to be candid with one another and restructure how we worked together as a team.
+As I mentioned before, this allowed us to positively reconfigure how we communicated with one another.
 
-Despite my general positivity, I do think our project had a lot more potential for features and UI polish.
+Despite my general positivity, our project had a lot more potential for features and UI polish.
 Unfortunately, one of my teammates became much less responsive and active on the project during the latter half of development, which hampered our progress and required me and the other two teammates to pick up the slack, resulting in us accomplishing less overall.
+Said teammate also didn't finish their rank-3 feature, which harmed the overall state of our project.
 For example, one of our prospective features was "event posts", where tournament owners or card shop owners could make posts tagged with a time and location describing the event that they are hosting (including what card games/rulesets were being played, prizes, etc.), but this was scrapped due to our limited development bandwidth.
-I also regret not working on the project over the summer, even a little bit (though I think I have a good excuse, as I was working as a full-time software engineer), as that would've given us a good boost going into our second semester of development, where time is much more valuable.
+I also regret not working on the project over the summer (though I think I have a good excuse, as I was working as a full-time software engineer), as that would've given us a good boost going into our second semester of development, where time was much more valuable than the relatively lax summer days.
+
+Overall, I'd say this experience with Agile and Scrum practices was pretty accurate to my industry experience, despite the aforementioned setbacks.
+To be fair, I modeled our usage of these practices on my experience as a software engineer intern and part-time employee at Lucid Software, which is somewhat well-known for actively using in Agile and Scrum.
 
 #pagebreak(weak: true)
 
