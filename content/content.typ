@@ -5,32 +5,32 @@
 _TradeTracker_ is a mobile and web application that was developed for the University of Utah's Kahlert School of Computing senior capstone project during the Spring 2025 and Fall 2025 semesters.
 _TradeTracker_ eases some of the difficulties that trading card game (TCG) collectors and players face when participating in the hobby.
 A very common problem that TCG collectors face is managing their collection; there are thousands of trading cards in the most popular TCGs.
-For a TCG collector to determine if they own a card, they need to manually search through their physical collection of cards, or manually query and maintain a digital record of collected cards.
+For a TCG collector to determine if they own a card, they need to manually search through their physical collection of cards or manually query and maintain a digital record of collected cards.
 Remembering details about every card that one owns, like the current market price, is impossible, so many collectors turn to external tools, such as _TCGPlayer_, to determine the value of individual cards.
 
 Another major problem that TCG players face is socialization.
 All currently popular TCG formats require multiple players, so it's essential to find other people to play with.
 TCG players either need to be "in the know" to find events and tournaments where they can play with others, or they need to do lots of research across many platforms to find nearby card shops and their event schedules.
-Moreover, players being able to readily trade cards with players is a very important part of the hobby (hence it's titularity) since it encourages people to experiment with different card types and strategies when playing, along with the inherent socialization required to trade with others.
+Moreover, players being able to readily trade cards with other players is a very important part of the hobby (hence its titularity) since it encourages people to experiment with different card types and strategies when playing, along with the inherent socialization required to trade with others.
 
 _TradeTracker_ addresses the problems of manual trading card collection management and cumbersome sociability by facilitating card collection management and giving players a dedicated, centralized forum to socialize in.
-The application eases collection management by allowing users to scan a photo of one or more cards with their camera, after which it will identify the card(s), prompt the user to confirm that the cards were identified correctly, continue with adding the cards to their virtual collection.
-Once a user verifies that the cards were correctly scanned and added to their collection, they can easily search and filter through their collection to see more details about the card, including it's current market price.
+The application eases collection management by allowing users to scan a photo of one or more cards with their camera, after which it will identify the card(s), prompt the user to confirm that the cards were identified correctly, and continue with adding the cards to their virtual collection.
+Once a user verifies that the cards were correctly scanned and added to their collection, they can easily search and filter through their collection to see more details about the card, including its current market price.
 The application eases socialization by allowing users to submit posts that other users can see and interact with, along with having in-app direct messaging and trading functionality.
 For example, one user can make a post saying that they are willing to trade a certain card for a certain other card.
 From there, the users can directly message each other and negotiate a trade.
-Finally, once they physically trade the cards, both users can confirm the trade in the app and both of their digital collections will update accordingly.
+Finally, once they physically trade the cards, both users can confirm the trade in the app, and both of their digital collections will update accordingly.
 By addressing these difficulties, we hope _TradeTracker_ gives TCG collectors and players alike a centralized place to participate and enjoy the trading card game hobby.
 
 We used Agile methodologies and Scrum practices to develop our project, mirroring how much of the modern software development industry operates.
 Agile is an approach to developing software that focuses on adapting to changes and teams self-organizing based on what works best for them @agile_alliance_what_is_agile.
 Scrum is a product development framework that is often used alongside Agile, which includes organizing tasks into lists called "backlogs" and fixed intervals called "sprints" @agile_alliance_glossary_scrum.
 At the end of each sprint, the team is to meet to review the results of the sprint and perform a retrospective, reflecting on how things went during the sprint.
-Moreover, Scrum describes a few roles, such as the "Scrum Master" and "Product Owner" to facilitate the completion of tasks through the backlogs and sprints.
+Moreover, Scrum describes a few roles, such as the "Scrum Master" and "Product Owner," to facilitate the completion of tasks through the backlogs and sprints.
 For our project, we applied these two practices by organizing our work into two-week sprints, performing stand-up meetings twice a week (alongside meetings with the course staff once a week), estimating issues at the beginning of every sprint, and performing a sprint retrospective at the end of each sprint.
 We didn't perform all of the different techniques suggested by the Scrum framework---part of working in an Agile format is to do whatever works best for the team, so we stuck with what was most comfortable for us, while factoring in our shared feedback from sprint retrospectives.
 Thus, we did not intentionally allocate specific "Scrum Master" or "Product Owner" roles; we treated each other as equal software developers.
-However, as the team member writing a thesis how we used agile practices, I always led meetings and made sure that our issue board was up to date, so I suppose I was acting as a defacto "Scrum Master".
+However, as the team member writing a thesis on how we used agile practices, leading most meetings, and making sure that our issue board was up to date, I was acting as a de facto "Scrum Master".
 
 // Should I put anything else here?
 
@@ -91,7 +91,7 @@ Initially, I was using the free tier of AWS resources to host the server (a `t2-
 Thus, I upgraded the instance to a `t2.small` instance, which has 2 GiB of memory.
 I used AWS Elastic IP to ensure the IP address of the API was externally accessible and not dynamically changing.
 I also configured the DNS records on my personal website to allow for external access to the API on the frontend via an easy-to-remember URL #footnote_link("http://tradetracker.chasehark.com/docs").
-My _Web Development 1_ and _Computer Networking_ classes at the university provided me lots of context for accomplishing these tasks.
+My _Web Development 1_ and _Computer Networking_ classes at the university provided me with lots of context for accomplishing these tasks.
 
 I also built and configured a continuous integration (CI) pipeline using a separate EC2 instance.
 I leveraged "GitLab Runner", which is software provided by GitLab to automatically fetch code changes and trigger pipeline execution when certain events occur.
@@ -101,12 +101,12 @@ I did not get around to creating a continuous deployment (CD) pipeline; we merge
 
 For our frontend application, we used the _Expo_ #footnote_link("https://expo.dev/") framework, which is backed by _React Native_.
 Using a React Native-based framework allowed us to have a unified codebase for our iOS, Android, and web applications.
-We also used a few minor libraries to aid in the frontend development process, including _VisionCamera_ #footnote_link("https://react-native-vision-camera.com/") which game us more camera features than the Expo SDK itself provided, _Tailwind CSS_ #footnote_link("https://tailwindcss.com/")/NativeWind #footnote_link("https://www.nativewind.dev/") for easier and more ergonomic component styling, _TanStack Query_ #footnote_link("https://tanstack.com/query/") to simplify query state and resource management, and _HeyAPI_ #footnote_link("https://heyapi.dev/openapi-ts/get-started/") for backend API type synchronization on the frontend.
+We also used a few minor libraries to aid in the frontend development process, including _VisionCamera_, #footnote_link("https://react-native-vision-camera.com/") which gave us more camera features than the Expo SDK itself provided, _Tailwind CSS_ #footnote_link("https://tailwindcss.com/")/NativeWind #footnote_link("https://www.nativewind.dev/") for easier and more ergonomic component styling, _TanStack Query_ #footnote_link("https://tanstack.com/query/") to simplify query state and resource management, and _HeyAPI_ #footnote_link("https://heyapi.dev/openapi-ts/get-started/") for backend API type synchronization on the frontend.
 
 When we were in the pre-production phase of the project, we had a tough choice to make between using a React Native framework (like Expo) or the popular Flutter #footnote_link("https://flutter.dev/") framework.
 Both frameworks are geared toward making multi-platform (i.e., web, iOS, and Android) applications.
-Our team deliberated on this choice for a bit, but we ultimately decided on using Expo because most of us had at least some light React experience, meaning we wouldn't have a to learn a language/ecosystem from scratch (as would be the case with Flutter and the Dart ecosystem).
-Also React is a much more popular library in the industry, so we were hoping this would help us gain some valuable experience that could be applied in an professional setting post-graduation.
+Our team deliberated on this choice for a bit, but we ultimately decided on using Expo because most of us had at least some light React experience, meaning we wouldn't have to learn a new language/ecosystem from scratch (as would be the case with Flutter and the Dart ecosystem).
+Also, React is a much more popular library in the industry, so we were hoping this would help us gain some valuable experience that could be applied in a professional setting post-graduation.
 
 // TODO: Include if we put the app on the Google Play Store or Apple App Store.
 
@@ -141,11 +141,11 @@ Also, as of writing, we have currently published production builds to App Store 
 = Usage of Agile and Scrum
 Throughout the development of _TradeTracker_, we followed an Agile methodology guided by Scrum principles.
 This approach allowed our team to remain flexible and adaptive as our project evolved, particularly when balancing our external academic and personal responsibilities alongside our varying skill sets.
-Agile provided us with a structure that encouraged asynchronous, continuous improvement and collaboration while emphasizing working software over rigid planning, while Scrum gave us a template for determining what should be discussed and performed in each of our meetings.
+Agile provided us with a structure that encouraged asynchronous, continuous improvement, and collaboration while emphasizing working software over rigid planning, while Scrum gave us a template for determining what should be discussed and performed in each of our meetings.
 
 To start, my team leveraged GitLab's issue board feature to keep track of the work we had done and each sprint's progress (i.e., the "stories").
 Each of us had a pretty distinct role in the project, so determining who would take which issues/stories was pretty straightforward; I (and sometimes Thomas) would be assigned any backend issues, Thomas would be assigned to any computer vision/card scanning issues, and Jie and Andy would share frontend stories.
-Near the last few weeks of the project (in the final development phase), our roles became much looser as we rushed to finish out outstanding features and our personal rank-3 features, so stories were assigned to whoever had the capacity to complete them.
+Near the last few weeks of the project (in the final development phase), our roles became much looser as we rushed to finish out our outstanding features and our personal rank-3 features, so stories were assigned to whoever had the capacity to complete them.
 
 #figure(
   image("../assets/issue_board.png"),
@@ -153,40 +153,40 @@ Near the last few weeks of the project (in the final development phase), our rol
 )
 
 My team met on Monday and Wednesday mornings remotely over Discord for about an hour.
-At the beginning of each meeting, we would start with a short stand-up section, where each member of the team would briefly discuss what they worked on since the last meeting, what they were planning on working on until the next meeting, and any blockers they've encountered since the previous meeting.
+At the beginning of each meeting, we would start with a short stand-up section, where each member of the team would briefly discuss what they worked on since the last meeting, what they were planning on working on until the next meeting, and any blockers they had encountered since the previous meeting.
 These meetings helped everyone on the team stay up to date on the state of the project and other team members, ensuring consistent communication despite our different schedules and workloads.
 
 We organized our development process into two-week sprints.
 The capstone course is separated into 3 sets of four weeks (for the Alpha, Beta, and Final Release phases), so we had two sprints per phase.
 At our first meeting of a new sprint, we would perform issue estimation.
-Throughout the sprint we all created new issues as needed that would be further triaged at the aforementioned meeting.
+Throughout the sprint, we all created new issues as needed that would be further triaged at the aforementioned meeting.
 Near the end of each sprint (i.e., the second Wednesday of the sprint), we performed a sprint retrospective, where we spent time discussing what went well, what went poorly, how we could improve as a team, and some general shoutouts to praise any exceptional work.
 The sprint retrospective was a late addition to our sprint process, so we have only performed a few as of writing.
 
 We began each sprint with an estimation of our currently open issues using story points.
 Story points @agile_alliance_glossary_points (also known as glossary points) are a metric for estimating how difficult a task is or how long it will take.
-These meetings consisted of taking the issues in our backlog, triaging the issues (i.e., determining if the problem/feature described in the issue was already resolved or splitting the issue into multiple parts if necessary), and assigning it to the current sprint if applicable.
-Moreover, we would hold vote on the issue to determine its "weight" (GitLab's representation of story points).
+These meetings consisted of taking the issues in our backlog, triaging the issues (i.e., determining if the problem/feature described in the issue was already resolved or splitting the issue into multiple parts if necessary), and assigning them to the current sprint if applicable.
+Moreover, we would hold a vote on the issue to determine its "weight" (GitLab's representation of story points).
 We performed this vote by me counting down verbally in our meeting voice chat, and everybody sending a number using Discord's text chat feature as the countdown finished.
-If we all unanimously voted, we would assign the story points to the story, and continue onto the next story.
-Otherwise, we would have a quick discussion about possible unknowns and reasons for why we voted differently.
+If we all unanimously voted, we would assign the story points to the story and continue on to the next story.
+Otherwise, we would have a quick discussion about possible unknowns and reasons why we voted differently.
 We continued this process until we had a solid number of issues in our backlog that had story point estimates and were ready to be implemented.
 
-My team also performed extensive code reviews as a part of our Scrum practices.
+My team also performed extensive code reviews as part of our Scrum practices.
 I set up a rule in our GitLab project at the beginning of development that enforced that there needed to be one approval on a pull request (i.e., a set of code changes that a developer makes that is looking to be merged into the main branch of code) by another team member before the code could be merged onto the main development branch.
 This ensured that we didn't accidentally merge broken code, since another team member would need to review and test the pull request (PR) before approving it to be merged.
 The approval process was also aided by the continuous integration system I set up, ensuring that all backend tests/formatting and frontend formatting passed before allowing the code to merge.
 Moreover, we also had a soft rule to add "acceptance criteria" to each of our PRs, giving the reviewer a small list of items to check for and test before giving their approval.
-For example, whenever I submitted a pull request containing some new backend endpoints, alongside adding unit tests that ensured the behavior of said endpoints were working, I would also add some acceptance criteria for the reviewer to test out each of the endpoints themselves using the automatically generated Swagger documentation.
+For example, whenever I submitted a pull request containing some new backend endpoints, alongside adding unit tests that ensured the behavior of said endpoints was working, I would also add some acceptance criteria for the reviewer to test out each of the endpoints themselves using the automatically generated Swagger documentation.
 
-In accordance with Agile methodologies, my team performed several user studies near the latter half of development to receive user feedback and determine which areas of the project needed most work or should be pivoted.
-Our users mostly consisted of TCG traders and collectors, while the rest of our users were individuals from different TCG-related roles such as TCG players and card shop owners.
-The feedback we received from traders and collectors is the most valuable because they comprise the largest portion of our prospective user-base.
+In accordance with Agile methodologies, my team performed several user studies near the latter half of development to receive user feedback and determine which areas of the project needed the most work or should be pivoted.
+Our users mostly consisted of TCG traders and collectors, while the rest of our users were individuals from different TCG-related roles, such as TCG players and card shop owners.
+The feedback we received from traders and collectors is the most valuable because they comprise the largest portion of our prospective user base.
 For our TCG players, we want to make sure the social aspects of our app and gameplay-related features are polished, like rulesets and card groupings.
 For our card shop owners, we wanted feedback on posts, collection management, and chats; they're our "power users".
-We also conducted a user study with a professional software developer to gauge their opinions and advice on our project. This was to get feedback on the frontend design that we might not have thought of otherwise due to our relatively limited amount of experience.
+We also conducted a user study with a professional software developer to gauge their opinions and advice on our project. This was to get feedback on the frontend design that we might not have thought of otherwise, due to our relatively low amount of experience.
 
-Most of our user studies were one-shots, with the notable exception being a TCG player who we met up with twice---the second time being after we implemented some small features and fixed some bugs based on their prior feedback.
+Most of our user studies were one-shots, with the notable exception being a TCG player whom we met up with twice---the second time being after we implemented some small features and fixed some bugs based on their prior feedback.
 We had users try the app on a physical phone, taking on a "new user role" in the application.
 We started them out on the "login and register" page, and we tried to have our users be in control of the app themselves.
 However, when necessary, we pushed them towards areas of the app that we wanted them to interact with (i.e., the pages they hadn't explored yet).
@@ -196,20 +196,20 @@ In such situations, we screen-shared our own phones or an emulator view and aske
 Across all of our user studies near the final phase of development, the general impression of the app was positive.
 Users voiced that the app has a clean layout, a smooth and easy navigation, and a good potential for collectors and traders to coexist.
 When asked to rate the application on a scale of 1 to 5 (with 1 being terrible and 5 being excellent), users gave the app a rating of 3.5 to 4.5, and most users rated the ease of use between 4 and 5 on average.
-This helps to show that we have a well-understood and easy to navigate interface, despite the fact that there are a few UI/UX issues that could've be touched upon.
+This helps to show that we have a well-understood and easy-to-navigate interface, despite the fact that there are a few UI/UX issues that could have be touched upon.
 Ultimately, this user feedback helped us identify and fix immediate issues to make our app more targeted and helpful to our prospective users.
 
-One of the final Scrum activities my team performed were sprint retrospectives.
-On the following meeting after a sprint ended, I would create a Google Doc with the following headings: "What went well during last sprint?", "What went poorly during last sprint?", "What could we improve on as a team?", and "Shoutouts".
+One of the final Scrum activities my team performed was sprint retrospectives.
+In the following meeting after a sprint ended, I would create a Google Doc with the following headings: "What went well during the last sprint?", "What went poorly during the last sprint?", "What could we improve on as a team?", and "Shoutouts".
 Then, I would set a timer for about 5 minutes, and we would all write a few bullet points about our thoughts on each heading.
-The final heading, "Shoutouts", was reserved for giving recognition for other teammates for especially great work.
+The final heading, "Shoutouts", was reserved for giving recognition to other teammates for especially great work during the sprint.
 Once the timer expired, we would take turns reading out what we wrote about under each of the headings, and others would chime in if they agreed or had any thoughts on the feedback.
 
-These sprint reviews were very helpful for gauging the opinions of my teammates and state/morale of the team as a whole.
+These sprint reviews were very helpful for gauging the opinions of my teammates and the state/morale of the team as a whole.
 They gave us actionable feedback on what we were struggling with and allowed us to discuss how we could address these issues.
 For example, a common piece of feedback we almost unanimously shared was that we weren't communicating enough.
-We addressed this by having everyone make an effort to give status/progress updates asynchronously over Discord chat on days that we weren't meeting up.
-This communication issue likely would not have been brought to light nor resolved if not for these sprint retrospective activities.
+We addressed this by having everyone make an effort to give progress updates asynchronously over Discord chat on days that we weren't meeting up.
+This communication issue likely would not have been brought to light or resolved if not for these sprint retrospective activities.
 
 In summary, this adapted Agile/Scrum structure worked well for our team overall.
 It provided a consistent rhythm for development while remaining flexible enough to accommodate external constraints, such as academic deadlines and the summer development pause.
@@ -220,7 +220,7 @@ Despite these hurdles, Agile and Scrum proved to be valuable frameworks for main
 #pagebreak(weak: true)
 
 = Reflection
-I think our project turned out pretty good.
+Overall, I feel our project was successful, demonstrating both solid technical implementation and meaningful collaboration.
 We successfully created a full-stack application that has many valuable features, such as card scanning, collection management, and user interaction.
 I was also generally pleased with our usage of Agile and Scrum methodologies.
 While sometimes it did feel like I was forcing my teammates to perform these seemingly "time-wasting" activities, I believe it helped keep our team on track despite some hiccups in development.
@@ -228,9 +228,9 @@ Estimation helped us keep a model of how difficult certain tasks would be and al
 Sprint retrospectives gave us a specific time to be candid with one another and restructure how we worked together as a team.
 
 Despite my general positivity, I do think our project had a lot more potential for features and UI polish.
-Unfortunately, one of my teammates became much less responsive and active on the project in the during the latter half of development, which hampered our progress and required me and the other two teammates to pick up the slack, which resulted in us accomplishing less.
-For example, one of our prospective features were "event posts", where tournament owners or card shop owners could make posts tagged with a time and location describing the event that they are hosting (including what card games/rulesets were being played, prizes, etc.), but this was scrapped due to our limited development bandwidth.
-I also regret not working on the project over the summer even a little bit (though I think I have a good excuse, as I was working as a full-time software engineer), as that would've given us a good boost going into our second semester of development, where time is much more valuable.
+Unfortunately, one of my teammates became much less responsive and active on the project during the latter half of development, which hampered our progress and required me and the other two teammates to pick up the slack, resulting in us accomplishing less overall.
+For example, one of our prospective features was "event posts", where tournament owners or card shop owners could make posts tagged with a time and location describing the event that they are hosting (including what card games/rulesets were being played, prizes, etc.), but this was scrapped due to our limited development bandwidth.
+I also regret not working on the project over the summer, even a little bit (though I think I have a good excuse, as I was working as a full-time software engineer), as that would've given us a good boost going into our second semester of development, where time is much more valuable.
 
 #pagebreak(weak: true)
 
