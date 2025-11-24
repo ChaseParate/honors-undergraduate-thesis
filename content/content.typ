@@ -86,18 +86,17 @@ Finally, we used a few external APIs to populate our databases with card data:
 
 // TODO: Mention how we downloaded/cached card images to not kill the APIs (a.k.a., we rehosted the images).
 
-I hosted the backend server remotely on an AWS EC2 instance.
+We hosted the backend server remotely on an AWS EC2 instance.
 Initially, I was using the free tier of AWS resources to host the server (a `t2-micro` instance, which has 1 GiB of memory), but our computer vision models took up too much memory, and the backend server process kept being killed by the operating system.
 Thus, I upgraded the instance to a `t2.small` instance, which has 2 GiB of memory.
-I used AWS Elastic IP to ensure the IP address of the API was externally accessible and not dynamically changing.
-I also configured the DNS records on my personal website to allow for external access to the API on the frontend via an easy-to-remember URL #footnote_link("http://tradetracker.chasehark.com/docs").
+We used AWS Elastic IP to ensure the IP address of the API was externally accessible and not dynamically changing, and I also configured the DNS records on my personal website to allow for external access to the API on the frontend via an easy-to-remember URL #footnote_link("http://tradetracker.chasehark.com/docs").
 My _Web Development 1_ and _Computer Networking_ classes at the university provided me with lots of context for accomplishing these tasks.
 
-I also built and configured a continuous integration (CI) pipeline using a separate EC2 instance.
-I leveraged "GitLab Runner", which is software provided by GitLab to automatically fetch code changes and trigger pipeline execution when certain events occur.
+I also built and configured a continuous integration (CI) pipeline using a separate EC2 instance, leveraging "GitLab Runner", which is software provided by GitLab to automatically fetch code changes and trigger pipeline execution when certain events occur.
 I used this to run our backend unit tests, backend code formatting, and frontend code formatting whenever a pull request was created or updated.
 If any of these steps failed, the PR would show a pipeline failure badge on it, which would block merging until the code was updated to fix the errors.
-I did not get around to creating a continuous deployment (CD) pipeline; we merged to our production branch only at the end of each sprint, so manually uploading the files to the EC2 instance was not a large hassle.
+I did not get around to creating an automated continuous deployment (CD) pipeline; we merged to our production branch only at the end of each sprint, so manually uploading the files to the EC2 instance was not a large hassle.
+However, I did create a small Bash script to facilitate the uploading of the code to the server.
 
 For our frontend application, we used the _Expo_ #footnote_link("https://expo.dev/") framework, which is backed by _React Native_.
 Using a React Native-based framework allowed us to have a unified codebase for our iOS, Android, and web applications.
