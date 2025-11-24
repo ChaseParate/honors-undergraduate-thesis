@@ -1,4 +1,4 @@
-#let thesis_title = "Agile and Scrum Practices in a Computer Science Capstone Project - TradeTracker" // TODO: Update this?
+#let thesis_title = "Applying Agile and Scrum Practices in the Development of TradeTracker, a Cross-Platform TCG Management Application"
 #let author_name = "Chase Harkcom"
 #let submission_date = datetime(year: 2025, month: 12, day: 5)
 

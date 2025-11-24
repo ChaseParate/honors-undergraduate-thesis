@@ -2,8 +2,8 @@
 
 = Introduction
 
-_TradeTracker_ was developed for the University of Utah's Kahlert School of Computing senior capstone project during the Spring 2025 and Fall 2025 semesters.
-_TradeTracker_ is a mobile and web application that eases some of the tasks that trading card game (TCG) collectors and players face when participating in the hobby.
+_TradeTracker_ is a mobile and web application that was developed for the University of Utah's Kahlert School of Computing senior capstone project during the Spring 2025 and Fall 2025 semesters.
+_TradeTracker_ eases some of the difficulties that trading card game (TCG) collectors and players face when participating in the hobby.
 A very common problem that TCG collectors face is managing their collection; there are thousands of trading cards in the most popular TCGs.
 For a TCG collector to determine if they own a card, they need to manually search through their physical collection of cards, or manually query and maintain a digital record of collected cards.
 Remembering details about every card that one owns, like the current market price, is impossible, so many collectors turn to external tools, such as _TCGPlayer_, to determine the value of individual cards.
@@ -13,7 +13,7 @@ All currently popular TCG formats require multiple players, so it's essential to
 TCG players either need to be "in the know" to find events and tournaments where they can play with others, or they need to do lots of research across many platforms to find nearby card shops and their event schedules.
 Moreover, players being able to readily trade cards with players is a very important part of the hobby (hence it's titularity) since it encourages people to experiment with different card types and strategies when playing, along with the inherent socialization required to trade with others.
 
-_TradeTracker_ addresses the problems of manual collection management and cumbersome sociability by facilitating card collection management and giving players a dedicated, centralized forum to socialize in.
+_TradeTracker_ addresses the problems of manual trading card collection management and cumbersome sociability by facilitating card collection management and giving players a dedicated, centralized forum to socialize in.
 The application eases collection management by allowing users to scan a photo of one or more cards with their camera, after which it will identify the card(s), prompt the user to confirm that the cards were identified correctly, continue with adding the cards to their virtual collection.
 Once a user verifies that the cards were correctly scanned and added to their collection, they can easily search and filter through their collection to see more details about the card, including it's current market price.
 The application eases socialization by allowing users to submit posts that other users can see and interact with, along with having in-app direct messaging and trading functionality.
@@ -22,7 +22,7 @@ From there, the users can directly message each other and negotiate a trade.
 Finally, once they physically trade the cards, both users can confirm the trade in the app and both of their digital collections will update accordingly.
 By addressing these difficulties, we hope _TradeTracker_ gives TCG collectors and players alike a centralized place to participate and enjoy the trading card game hobby.
 
-We attempted to use Agile methodologies and Scrum practices to develop our project, mirroring how much of the modern software development industry operates.
+We used Agile methodologies and Scrum practices to develop our project, mirroring how much of the modern software development industry operates.
 Agile is an approach to developing software that focuses on adapting to changes and teams self-organizing based on what works best for them @agile_alliance_what_is_agile.
 Scrum is a product development framework that is often used alongside Agile, which includes organizing tasks into lists called "backlogs" and fixed intervals called "sprints" @agile_alliance_glossary_scrum.
 At the end of each sprint, the team is to meet to review the results of the sprint and perform a retrospective, reflecting on how things went during the sprint.
@@ -187,10 +187,11 @@ For our card shop owners, we wanted feedback on posts, collection management, an
 We also conducted a user study with a professional software developer to gauge their opinions and advice on our project. This was to get feedback on the frontend design that we might not have thought of otherwise due to our relatively limited amount of experience.
 
 Most of our user studies were one-shots, with the notable exception being a TCG player who we met up with twice---the second time being after we implemented some small features and fixed some bugs based on their prior feedback.
-We attempted to have users try the app on a physical phone, taking on a "new user role" in the application.
+We had users try the app on a physical phone, taking on a "new user role" in the application.
 We started them out on the "login and register" page, and we tried to have our users be in control of the app themselves.
 However, when necessary, we pushed them towards areas of the app that we wanted them to interact with (i.e., the pages they hadn't explored yet).
-Moreover, some of the studies were done remotely over online platforms like Discord, so having the users get their hands on the app was difficult. In such situations, we screen-shared our own phones or an emulator view and asked the users what they'd like to tap and type.
+Moreover, some of the studies were done remotely over online platforms like Discord, so having the users get their hands on the app was difficult.
+In such situations, we screen-shared our own phones or an emulator view and asked the users what they'd like to tap and type.
 
 Across all of our user studies near the final phase of development, the general impression of the app was positive.
 Users voiced that the app has a clean layout, a smooth and easy navigation, and a good potential for collectors and traders to coexist.
