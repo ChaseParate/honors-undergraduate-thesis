@@ -2,7 +2,7 @@
 
 = Introduction
 
-_TradeTracker_ is a mobile and web application that was developed for the University of Utah's Kahlert School of Computing senior capstone project during the Spring 2025 and Fall 2025 semesters by Andy Hsu, Jie Lin, Thomas Stratford, and myself (Chase Harkcom).
+_TradeTracker_ is a mobile and web application that was developed for the University of Utah's Kahlert School of Computing senior capstone project during the Spring 2025 and Fall 2025 semesters by Andy Hsu, Jie Lin, Thomas Stratford, and me (Chase Harkcom).
 _TradeTracker_ eases some of the difficulties that trading card game (TCG) collectors and players face when participating in the hobby.
 A very common problem that TCG collectors face is managing their collection; there are thousands of trading cards in the most popular TCGs.
 For a TCG collector to determine if they own a card, they need to manually search through their physical collection of cards or manually query and maintain a digital record of collected cards.
@@ -14,7 +14,7 @@ TCG players either need to be "in the know" to find events and tournaments where
 Moreover, players being able to readily trade cards with other players is a very important part of the hobby (hence its titularity) since it encourages people to experiment with different card types and strategies when playing, along with the inherent socialization required to trade with others.
 
 _TradeTracker_ addresses the problems of manual trading card collection management and cumbersome sociability by facilitating card collection management and giving players a dedicated, centralized forum to socialize in.
-The application eases collection management by allowing users to scan a photo of one or more cards with their camera, after which it will identify the card(s), prompt the user to confirm that the cards were identified correctly, and continue with adding the cards to their virtual collection.
+The application eases collection management by allowing users to scan a photo of one or more cards with their camera, after which it will identify the card(s), prompt the user to confirm that the card(s) were identified correctly, and finally add the cards to their virtual collection.
 Once a user verifies that the cards were correctly scanned and added to their collection, they can easily search and filter through their collection to see more details about the card, including its current market price.
 The application eases socialization by allowing users to submit posts that other users can see and interact with, along with having in-app direct messaging and trading functionality.
 For example, one user can make a post saying that they are willing to trade a certain card for a certain other card.
@@ -117,7 +117,7 @@ As of writing, we employ a cropping and perspective transformation model specifi
 The transformed images are then processed using the ImageHash Python library #footnote_link("https://pypi.org/project/ImageHash/") to compute both a perceptual hash and a difference hash, which capture the visual characteristics of the cards.
 These hashes allow us to measure similarity between a scanned image and reference card images.
 The hashes of all known cards are stored in a special type of search tree called a BK-tree #footnote_link("https://en.wikipedia.org/wiki/BK-tree"), enabling a fast lookup of the closest matching card at runtime.
-@system_architecture_diagram shows a wholistic diagram of our application's architecture.
+@system_architecture_diagram shows a holistic diagram of our application's architecture.
 // TODO: Update this if Thomas changes the way that the computer vision/object detection stuff works.
 
 We also planned a stretch feature of a separate moderation tool, where if users report offensive/inappropriate content, it would be flagged and be ready for review in this external application.
@@ -127,7 +127,7 @@ However, as of writing, we have prioritized other features.
 Also, as of writing, we have currently published production builds to Apple's App Store Connect and Google Play Console for internal testing; we have successfully gotten the app to load and function properly on consumer devices.
 However, we don't plan on publishing publicly to the Apple App Store or Google Play Store.
 
-Part of the capstone requirements was that each of my teammates and I were supposed to develop one or more "rank-3" feature (i.e., a substantial feature that is secondary to the core app usage) by ourselves.
+One of the requirements of the capstone project is that each teammate develop one or more "rank-3" feature(s) (i.e., a substantial feature that is secondary to the core app usage) individually.
 I implemented push notifications into our app (see @push_notifications_diagram for a diagram of how this was architected), alongside live updates to chats and posts.
 Andy developed the wishlist feature (see @wishlist_ui), alongside searching and filtering through posts.
 Thomas developed advanced card groupings (including page tags for binders and legality checks for decks), advanced card sorting and filtering (see @library_filters_ui), and card data pagination.
@@ -230,7 +230,7 @@ In such situations, we screen-shared our own phones or an emulator view and aske
 Across all of our user studies near the final phase of development, the general impression of the app was positive.
 Users voiced that the app has a clean layout, a smooth and easy navigation, and a good potential for collectors and traders to coexist.
 When asked to rate the application on a scale of 1 to 5 (with 1 being terrible and 5 being excellent), users gave the app a rating of 3.5 to 4.5, and most users rated the ease of use between 4 and 5 on average.
-This helps to show that we have a well-understood and easy-to-navigate interface, despite the fact that there are a few UI/UX issues that could have be touched upon.
+This helps to show that we have a well-understood and easy-to-navigate interface, despite the fact that there are a few UI/UX issues that could have been touched upon.
 For an example of some feedback we received and acted upon due to the user review, see @user_study_ui_before and @user_study_ui_after; before the user studies, we had just typed in the user IDs of the users we wanted to create chats with when testing, without.
 However, this is obviously not helpful for an end-user---these user IDs aren't even visible to users!
 Thus, we prioritized fixing this issue, and ended up with a system where you could scroll and search through users by their name.
@@ -273,20 +273,20 @@ I was also generally pleased with our usage of Agile and Scrum methodologies.
 While sometimes it did feel like I was forcing my teammates to perform these seemingly "time-wasting" activities, I also believe it helped keep our team on track despite some hiccups in development.
 For example, doing stand-up at the beginning of every meeting helped "break the ice" a bit, and helped spawn discussion regarding what parts of the application we needed to prioritize and what assignments in class we needed to keep up to date with.
 It also helped many of us stay on top of the work that we were doing.
-There were several times where one team member (myself included) would report something along the lines of, "I actually didn't get anything done since last meeting", which was not only a cause for self-reflection in the team member, but also caused some implicit peer-pressure to keep the development cadence up.
+There were several times where one team member (myself included) would report something along the lines of, "I actually didn't get anything done since our last meeting", which was not only a cause for self-reflection in the team member, but also caused some implicit peer-pressure to keep the development cadence up.
 Sprint estimation helped us keep a model of how difficult certain tasks would be and allowed us to allocate tasks between members much more fairly.
-I don't think this affected our development too much, but it was a helpful gut check for how difficult a task was and provided a pseudo-justification for why a certain issues may be blocking a developer for multiple days.
+I don't think this affected our development too much, but it was a helpful gut check for how difficult a task was and provided a pseudo-justification for why a certain issue may be blocking a developer for multiple days.
 Sprint retrospectives gave us a specific time to be candid with one another and restructure how we worked together as a team.
 As I mentioned before, this allowed us to positively reconfigure how we communicated with one another.
 
 Despite my general positivity, our project had a lot more potential for features and UI polish.
 Unfortunately, one of my teammates became much less responsive and active on the project during the latter half of development, which hampered our progress and required me and the other two teammates to pick up the slack, resulting in us accomplishing less overall.
-Said teammate also didn't finish their rank-3 feature, which harmed the overall state of our project.
+This teammate also didn't finish their rank-3 feature, which harmed the overall state of our project.
 For example, one of our prospective features was "event posts", where tournament owners or card shop owners could make posts tagged with a time and location describing the event that they are hosting (including what card games/rulesets were being played, prizes, etc.), but this was scrapped due to our limited development bandwidth.
 I also regret not working on the project over the summer (though I think I have a good excuse, as I was working as a full-time software engineer), as that would've given us a good boost going into our second semester of development, where time was much more valuable than the relatively lax summer days.
 
 Overall, I'd say this experience with Agile and Scrum practices was pretty accurate to my industry experience, despite the aforementioned setbacks.
-To be fair, I modeled our usage of these practices on my experience as a software engineer intern and part-time employee at Lucid Software, which is somewhat well-known for actively using in Agile and Scrum.
+To be fair, I modeled our usage of these practices on my experience as a software engineer intern and part-time employee at Lucid Software, which is somewhat well-known for actively incorporating Agile and Scrum into their practices.
 
 #pagebreak(weak: true)
 
