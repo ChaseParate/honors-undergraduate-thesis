@@ -23,8 +23,8 @@ Finally, once they physically trade the cards, both users can confirm the trade 
 By addressing these difficulties, we hope _TradeTracker_ gives TCG collectors and players alike a centralized place to participate and enjoy the trading card game hobby.
 
 We used Agile methodologies and Scrum practices to develop our project, mirroring how much of the modern software development industry operates.
-Agile is an approach to developing software that focuses on adapting to changes and teams self-organizing based on what works best for them @agile_alliance_what_is_agile.
-Scrum is a product development framework that is often used alongside Agile, which includes organizing tasks into lists called "backlogs" and fixed intervals called "sprints" @agile_alliance_glossary_scrum.
+Agile is an approach to developing software that focuses on adapting to changes and teams self-organizing based on what works best for them #footnote_link("https://agilealliance.org/agile101/").
+Scrum is a product development framework that is often used alongside Agile, which includes organizing tasks into lists called "backlogs" and fixed intervals called "sprints" #footnote_link("https://agilealliance.org/glossary/scrum/").
 At the end of each sprint, the team is to meet to review the results of the sprint and perform a retrospective, reflecting on how things went during the sprint.
 Moreover, Scrum describes a few roles, such as the "Scrum Master" and "Product Owner," to facilitate the completion of tasks through the backlogs and sprints.
 For our project, we applied these two practices by organizing our work into two-week sprints, performing stand-up meetings twice a week (alongside meetings with the course staff once a week), estimating issues at the beginning of every sprint, and performing a sprint retrospective at the end of each sprint.
@@ -164,7 +164,7 @@ Near the end of each sprint (i.e., the second Wednesday of the sprint), we perfo
 The sprint retrospective was a late addition to our sprint process, so we have only performed a few as of writing.
 
 We began each sprint with an estimation of our currently open issues using story points.
-Story points @agile_alliance_glossary_points (also known as glossary points) are a metric for estimating how difficult a task is or how long it will take.
+Story points #footnote_link("https://agilealliance.org/glossary/points-estimates-in/") (also known as glossary points) are a metric for estimating how difficult a task is or how long it will take.
 These meetings consisted of taking the issues in our backlog, triaging the issues (i.e., determining if the problem/feature described in the issue was already resolved or splitting the issue into multiple parts if necessary), and assigning them to the current sprint if applicable.
 Moreover, we would hold a vote on the issue to determine its "weight" (GitLab's representation of story points).
 We performed this vote by me counting down verbally in our meeting voice chat, and everybody sending a number using Discord's text chat feature as the countdown finished.
@@ -250,7 +250,3 @@ Ultimately, TradeTracker not only met its primary objectives of facilitating col
 In conclusion, this experience has deepened my understanding of both software engineering principles and collaborative project management.
 It reinforced that successful software development is about communication, adaptability, and delivering real value to users.
 I am proud of what our team accomplished and confident that the lessons learned from TradeTracker will carry forward into future professional endeavors.
-
-#pagebreak(weak: true)
-
-#bibliography("bibliography.bib", title: "References", style: "association-for-computing-machinery")
