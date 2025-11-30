@@ -9,15 +9,15 @@ For a TCG collector to determine if they own a card, they need to manually searc
 Remembering details about every card that one owns, like the current market price, is impossible, so many collectors turn to external tools, such as _TCGPlayer_, to determine the value of individual cards.
 
 Another major problem that TCG players face is socialization.
-All currently popular TCG formats require multiple players, so it's essential to find other people to play with.
+All currently popular TCG formats require multiple players, so it's essential to find other people to join.
 TCG players either need to be "in the know" to find events and tournaments where they can play with others, or they need to do lots of research across many platforms to find nearby card shops and their event schedules.
-Moreover, players being able to readily trade cards with other players is a very important part of the hobby (hence its titularity) since it encourages people to experiment with different card types and strategies when playing.
+Moreover, players being able to readily trade cards with other players is a very important part of the hobby since it encourages people to experiment with different card types and strategies when playing.
 
-_TradeTracker_ addresses the problems of manual trading card collection management and cumbersome sociability by facilitating card collection management and giving players a dedicated, centralized forum to socialize in.
+_TradeTracker_ addresses the problems of manual trading card collection management and cumbersome sociability by facilitating card collection management and giving players a dedicated, centralized forum in which they can socialize.
 The application eases collection management by allowing users to scan a photo of one or more cards with their camera, after which it will identify the card(s), prompt the user to confirm that the card(s) were identified correctly, and finally add the cards to their virtual collection.
-Once a user verifies that the cards were correctly scanned and added to their collection, they can easily search and filter through their collection to see more details about the card, including its current market price.
-The application eases socialization by allowing users to submit posts that other users can see and interact with, along with having in-app direct messaging and trading functionality.
-For example, one user can make a post saying that they are willing to trade a certain card for a certain other card.
+Once the user verifies that the cards were correctly scanned and added to their collection, they can easily search and filter through their collection to see more details about the card, including its current market price.
+The application facilitates socialization by allowing users to submit posts that other users can see and interact with, along with having in-app direct messaging and trading functionality.
+For example, one user can make a post saying that they are willing to trade certain cards for other certain cards.
 From there, the users can directly message each other and negotiate a trade.
 Finally, once they physically trade the cards, both users can confirm the trade in the app, and both of their digital collections will update accordingly.
 By addressing these difficulties, we hope _TradeTracker_ gives TCG collectors and players alike a centralized place to participate and enjoy the trading card game hobby.
@@ -58,15 +58,16 @@ Development started in the latter half of the Spring 2025 semester (around April
 We used GitLab for hosting our code repository, issue board, and wiki.
 The developers on the project were:
 
-- Chase Harkcom (me), primary backend developer and DevOps engineer.
-- Thomas Stratford, computer vision lead and secondary backend developer.
-- Andy Hsu, full-stack developer.
-- Jie Lin, frontend developer.
+- Chase Harkcom (me), Primary Backend Developer and DevOps Engineer.
+- Thomas Stratford, Computer Vision Lead and Backend Developer.
+- Andy Hsu, Full-Stack Developer.
+- Jie Lin, Frontend Developer.
 
 We used the FastAPI #footnote_link("https://fastapi.tiangolo.com/") library for our backend server/REST API and SQLite for our database.
 We chose FastAPI because Andy and I had just used it in our _Web Development 2_ course here at the University of Utah.
-We considered using Django #footnote_link("https://www.djangoproject.com/") (the framework that was used in the _Web Development 1_ class) instead, but we ultimately chose FastAPI due to it allowing for much more customizability with how the application lifecycle runs (easing the usage the image classification/computer vision libraries that will be mentioned later), it being much more popular in industry, and we just preferred the framework overall; Django is more attuned for being a full-stack web framework, while we only cared about having a backend server/API, so FastAPI seemed like the best fit overall.
-Another bonus of using FastAPI is that it automatically generates an OpenAPI specification for API routes, meaning we could easily generate Swagger API documentation and automate route/type synchronization between the frontend and backend.
+We considered using Django #footnote_link("https://www.djangoproject.com/") (the framework that was used in the _Web Development 1_ class) instead, but we ultimately chose FastAPI.
+We chose FastAPI because it allows for much more customizability with how the application lifecycle runs (easing the usage the image classification/computer vision libraries that will be mentioned later), is much more popular framework in the industry, and we just preferred the framework over Django; Django is more attuned for being a full-stack web framework, while we only cared about having a backend server/API, so FastAPI seemed like the best fit overall.
+Another benefit of using FastAPI is that it automatically generates an OpenAPI specification for API routes, meaning we could easily generate Swagger API documentation and automate route/type synchronization between the frontend and backend.
 
 We used a few other libraries in our backend server, including _pytest_ #footnote_link("https://docs.pytest.org/en/stable/") for comprehensive unit testing, _SQLModel_ #footnote_link("https://sqlmodel.tiangolo.com/") for database-code interaction, and _Alembic_ #footnote_link("https://alembic.sqlalchemy.org/en/latest/") to create automated database migrations.
 By the end of development, we had 54 endpoints and 127 unit tests for those endpoints, testing all possible errors that can be thrown (e.g., not authenticated, unauthorized resource access, etc).
@@ -94,30 +95,29 @@ My _Web Development 1_ and _Computer Networking_ classes at the university provi
 I also built and configured a continuous integration (CI) pipeline using a separate EC2 instance, leveraging "GitLab Runner", which is software provided by GitLab to automatically fetch code changes and trigger pipeline execution when certain events occur.
 I used this to run our backend unit tests, backend code formatting, and frontend code formatting whenever a pull request was created or updated.
 If any of these steps failed, the PR would show a pipeline failure badge on it, which would block merging until the code was updated to fix the errors.
-I did not get around to creating an automated continuous deployment (CD) pipeline; we merged to our production branch only at the end of each sprint, so manually uploading the files to the EC2 instance was not a large hassle.
+Due to timing, I was unable to create an automated continuous deployment (CD) pipeline; we merged to our production branch only at the end of each sprint, so manually uploading the files to the EC2 instance was not a large hassle.
 However, I did create a small Bash script to facilitate the uploading of the code to the server.
 
 For our frontend application, we used the _Expo_ #footnote_link("https://expo.dev/") framework, which is backed by _React Native_ #footnote_link("https://reactnative.dev/").
 Using a React Native-based framework allowed us to have a unified codebase for our iOS, Android, and web applications.
-We also used a few minor libraries to aid in the frontend development process, including _VisionCamera_, #footnote_link("https://react-native-vision-camera.com/") which gave us more camera features than the Expo SDK itself provided, _Tailwind CSS_ #footnote_link("https://tailwindcss.com/")/_NativeWind_ #footnote_link("https://www.nativewind.dev/") for easier and more ergonomic component styling, _TanStack Query_ #footnote_link("https://tanstack.com/query/") to simplify query state and resource management, and _HeyAPI OpenAPI-TS_ #footnote_link("https://heyapi.dev/openapi-ts/get-started/") for backend API type synchronization on the frontend.
+We also used a few minor libraries to aid in the frontend development process, including _VisionCamera_, #footnote_link("https://react-native-vision-camera.com/") which provided extra camera features that we needed, (and which the Expo SDK itself did not provide), _Tailwind CSS_ #footnote_link("https://tailwindcss.com/")/_NativeWind_ #footnote_link("https://www.nativewind.dev/") for easier and more ergonomic component styling, _TanStack Query_ #footnote_link("https://tanstack.com/query/") to simplify query state and resource management, and _HeyAPI OpenAPI-TS_ #footnote_link("https://heyapi.dev/openapi-ts/get-started/") for backend API type synchronization on the frontend.
 
-When we were in the pre-production phase of the project, we had a tough choice to make between using a React Native framework (like Expo) or the popular _Flutter_ #footnote_link("https://flutter.dev/") framework.
+When we were in the pre-production phase of the project, we had a difficult choice to make between using a React Native framework (like Expo) or the popular _Flutter_ #footnote_link("https://flutter.dev/") framework.
 Both frameworks are geared toward making multi-platform (i.e., web, iOS, and Android) applications.
 Our team deliberated on this choice for a bit, but we ultimately decided on using Expo because most of us had at least some light React experience, meaning we wouldn't have to learn a new language/ecosystem from scratch (as would be the case with Flutter and the Dart ecosystem).
-Also, React is a much more popular library in the industry, so we were hoping this would help us gain some valuable experience that could be applied in a professional setting, post-graduation.
+Also, React is a much more popular library in the industry, noting that this would help us gain some valuable experience that could be applied in a professional setting, post-graduation.
 
 // TODO: Include if we put the app on the Google Play Store or Apple App Store.
 
 The final facet of our application is the card scanning computer vision module, which we created to identify trading cards based on scanned images from the mobile application.
 This module runs on the backend behind an API endpoint.
 When a user scans a card in the app, the image is sent to the backend through that endpoint, where the system attempts to identify and return the canonical identity of the scanned card.
-We use several YOLO-based segmentation models (which Thomas trained himself) to detect, isolate, and align the cards from the provided image.
+We use several YOLO-based segmentation models to detect, isolate, and align the cards from the provided image.
 We employ a cropping and perspective transformation model specific to each card game (_Pokémon TCG_, _Yu-Gi-Oh!_, and _Magic: The Gathering_), which yielded the most accurate results from our testing.
 The transformed images are then processed using the ImageHash Python library #footnote_link("https://pypi.org/project/ImageHash/") to compute both a perceptual hash and a difference hash, which capture the visual characteristics of the cards.
 These hashes allow us to measure similarity between a scanned image and reference card images.
 The hashes of all known cards are stored in a special type of search tree called a BK-tree #footnote_link("https://en.wikipedia.org/wiki/BK-tree"), enabling a fast lookup of the closest matching card at runtime.
 @system_architecture_diagram shows a holistic diagram of our application's architecture.
-// TODO: Update this if Thomas changes the way that the computer vision/object detection stuff works.
 
 We also planned a stretch feature of a separate moderation tool, where if users report offensive/inappropriate content, it would be flagged and be ready for review in this external application.
 However, we prioritized other features due to lack of time.
@@ -147,8 +147,8 @@ Jie worked on polishing the UI on iOS and web builds (see @beta_auth_ui and @fin
 ) <wishlist_ui>
 
 #figure(
-  image("../assets/wishlist_ui_screenshot.png", height: 45%),
-  caption: [Wishlist User Interface],
+  image("../assets/library_filters_ui_screenshot.png", height: 45%),
+  caption: [Library Filters User Interface],
 ) <library_filters_ui>
 
 #figure(
@@ -170,7 +170,7 @@ Agile provided us with a structure that encouraged asynchronous, continuous impr
 
 To start, my team leveraged GitLab's issue board (see @issue_board) feature to keep track of the work we had done and each sprint's progress (i.e., the "stories").
 Each of us had a pretty distinct role in the project, so determining who would take which issues/stories was pretty straightforward; I (and sometimes Thomas) would be assigned any backend issues, Thomas would be assigned to any computer vision/card scanning issues, and Jie and Andy would share frontend stories.
-Near the last few weeks of the project (in the final development phase), our roles became much looser as we rushed to finish out our outstanding features and our personal rank-3 features, so stories were assigned to whoever had the capacity to complete them.
+Near the last few weeks of the project (in the final development phase), our roles became much looser as we rushed to finish the outstanding features and our personal rank-3 features, so stories were assigned to whoever had the capacity to complete them.
 
 #figure(
   image("../assets/issue_board.png"),
@@ -237,8 +237,8 @@ Across all of our user studies near the final phase of development, the general 
 Users voiced that the app has a clean layout, a smooth and easy navigation, and a good potential for collectors and traders to coexist.
 When asked to rate the application on a scale of 1 to 5 (with 1 being terrible and 5 being excellent), users gave the app a rating of 3.5 to 4.5, and most users rated the ease of use between 4 and 5 on average.
 This helps to show that we have a well-understood and easy-to-navigate interface, despite the fact that there are a few UI/UX issues that could have been touched upon.
-For an example of some feedback we received and acted upon due to the user review, see @user_study_ui_before and @user_study_ui_after; before the user studies, we had just typed in the user IDs of the users we wanted to create chats with when testing, without.
-However, this is obviously not helpful for an end-user---these user IDs aren't even visible to users!
+For an example of some feedback we received and acted upon due to the user review, see @user_study_ui_before and @user_study_ui_after; before the user studies, we had just typed in the internal user IDs of the users we wanted to create chats with when testing, without.
+This interface is not helpful for an end-user, as these internal IDs are not exposed to users---users likely expect to find other users by their name, not some arbitrary number.
 Thus, we prioritized fixing this issue, and ended up with a system where you could scroll and search through users by their name.
 Ultimately, this user feedback helped us identify and fix immediate issues to make our app more targeted and helpful to our prospective users.
 
@@ -281,7 +281,7 @@ For example, doing stand-up at the beginning of every meeting helped "break the 
 It also helped many of us stay on top of the work that we were doing.
 There were several times where one team member (myself included) would report something along the lines of, "I actually didn't get anything done since our last meeting", which was not only a cause for self-reflection in the team member, but also caused some implicit peer-pressure to keep the development cadence up.
 Sprint estimation helped us keep a model of how difficult certain tasks would be and allowed us to allocate tasks between members much more fairly.
-This wasn't as directly beneficial to our development compared to some of the other Scrum practices, but it was a helpful gut check for how difficult a task was and provided a pseudo-justification for why a certain issue may be blocking a developer for multiple days.
+This wasn't as directly beneficial to our development compared to some of the other Scrum practices, but it was a helpful estimate for how difficult a task was and provided a pseudo-justification for why a certain issue may be blocking a developer for multiple days.
 Sprint retrospectives gave us a specific time to be candid with one another and restructure how we worked together as a team.
 As I mentioned before, this allowed us to positively reconfigure how we communicated with one another.
 
