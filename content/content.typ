@@ -2,7 +2,7 @@
 
 = Introduction
 
-_TradeTracker_ is a mobile and web application that was developed for the University of Utah's Kahlert School of Computing senior capstone project during the Spring 2025 and Fall 2025 semesters by Andy Hsu, Jie Lin, Thomas Stratford, and me (Chase Harkcom).
+_TradeTracker_ is a mobile and web application that was developed for the University of Utah's Kahlert School of Computing senior capstone project during the Spring 2025 and Fall 2025 semesters by Andy Hsu, Jie Lin, Thomas Stratford, Chase Harkcom (the author of this thesis).
 _TradeTracker_ eases some of the difficulties that trading card game (TCG) collectors and players face when participating in the hobby.
 A very common problem that TCG collectors face is managing their collection; there are thousands of trading cards in the most popular TCGs.
 For a TCG collector to determine if they own a card, they need to manually search through their physical collection of cards or manually query and maintain a digital record of collected cards.
@@ -237,20 +237,20 @@ Across all of our user studies near the final phase of development, the general 
 Users voiced that the app has a clean layout, a smooth and easy navigation, and a good potential for collectors and traders to coexist.
 When asked to rate the application on a scale of 1 to 5 (with 1 being terrible and 5 being excellent), users gave the app a rating of 3.5 to 4.5, and most users rated the ease of use between 4 and 5 on average.
 This helps to show that we have a well-understood and easy-to-navigate interface, despite the fact that there are a few UI/UX issues that could have been touched upon.
-For an example of some feedback we received and acted upon due to the user review, see @user_study_ui_before and @user_study_ui_after; before the user studies, we had just typed in the internal user IDs of the users we wanted to create chats with when testing, without.
+For an example of some feedback we received and acted upon due to the user review, see @user_study_ui; before the user studies, we had just typed in the internal user IDs of the users we wanted to create chats with when testing, without.
 This interface is not helpful for an end-user, as these internal IDs are not exposed to users---users likely expect to find other users by their name, not some arbitrary number.
 Thus, we prioritized fixing this issue, and ended up with a system where you could scroll and search through users by their name.
 Ultimately, this user feedback helped us identify and fix immediate issues to make our app more targeted and helpful to our prospective users.
 
 #figure(
-  image("../assets/user_study_ui_screenshot_before.png", height: 45%),
-  caption: [Chat Creation UI before the User Studies],
-) <user_study_ui_before>
-
-#figure(
-  image("../assets/user_study_ui_screenshot_after.png", height: 45%),
-  caption: [Chat Creation UI after the User Studies],
-) <user_study_ui_after>
+  table(
+    columns: 2,
+    inset: 0.25in,
+    image("../assets/user_study_ui_screenshot_before.png", height: 50%),
+    image("../assets/user_study_ui_screenshot_after.png", height: 50%),
+  ),
+  caption: [Chat Creation UI before and after the User Studies]
+) <user_study_ui>
 
 One of the final Scrum activities my team performed was sprint retrospectives.
 In the following meeting after a sprint ended, I would create a Google Doc with the following headings: "What went well during the last sprint?", "What went poorly during the last sprint?", "What could we improve on as a team?", and "Shoutouts".
@@ -291,7 +291,7 @@ This teammate also didn't finish their rank-3 feature, which harmed the overall 
 For example, one of our prospective features was "event posts", where tournament owners or card shop owners could make posts tagged with a time and location describing the event that they are hosting (including what card games/rulesets were being played, prizes, etc.), but this was scrapped due to our limited development bandwidth.
 I also regret not working on the project over the summer (though I think I have a good excuse, as I was working as a full-time software engineer), as that would've given us a good boost going into our second semester of development, where time was much more valuable than the relatively lax summer days.
 
-Overall, I'd say this experience with Agile and Scrum practices was fairly accurate to my industry experience, despite the aforementioned setbacks; the good parts of using Agile and Scrum were certainly made evident.
+Overall, I believe this experience with Agile and Scrum practices was fairly accurate to my industry experience, despite the aforementioned setbacks; the good parts of using Agile and Scrum were certainly made evident.
 I modeled our usage of these practices on my experience as a software engineer intern and part-time employee at Lucid Software, which is somewhat well-known for actively incorporating Agile and Scrum into their practices.
 
 #pagebreak(weak: true)

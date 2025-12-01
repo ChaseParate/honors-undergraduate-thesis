@@ -3,8 +3,8 @@
 #set page(paper: "us-letter", margin: (left: 1.5in, right: 1in, top: 1in, bottom: 1in))
 #set text(font: "Times New Roman", size: 12pt)
 
-// Draft watermark.
-#set page(background: rotate(24deg, text(72pt, fill: color.luma(90%), strong(upper("Draft")))))
+// // Draft watermark.
+// #set page(background: rotate(24deg, text(72pt, fill: color.luma(90%), strong(upper("Draft")))))
 
 #show heading: it => [
   #set align(center)
